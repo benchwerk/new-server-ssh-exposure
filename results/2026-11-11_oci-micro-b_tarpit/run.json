@@ -1,0 +1,41 @@
+{
+ "run": "2026-11-11_oci-micro-b_tarpit",
+ "vm": "oci-micro-b",
+ "round": "L4",
+ "experiment": "tarpit",
+ "window_utc": [
+  "2026-11-11T16:22:37.024263+00:00",
+  "2026-11-24T17:17:20.836597+00:00"
+ ],
+ "events": 212508,
+ "stats_minutes": 18777,
+ "env_snapshots": [
+  "2026-11-06T053724Z_L3_highport.json",
+  "2026-11-11T162254Z_L4_highport.json",
+  "2026-11-11T162305Z_L4_highport.json",
+  "2026-11-17T193708Z_L4_highport.json",
+  "2026-11-17T193743Z_L4_tarpit.json",
+  "2026-11-17T193755Z_L4_tarpit.json",
+  "2026-11-17T193804Z_L4_tarpit.json",
+  "2026-11-17T193948Z_L4_tarpit.json",
+  "2026-11-24T171647Z_L4_tarpit.json"
+ ],
+ "recorder_versions": [
+  "0.2.9"
+ ],
+ "harness": "bench/",
+ "cut_at_utc": "2026-11-24T17:16:43+00:00",
+ "sha256": {
+  "env/2026-11-06T053724Z_L3_highport.json": "24651e24f856057e91b2c4a9deb54c1030ecb9d7fd9fb7a00e441d6e179a610d",
+  "env/2026-11-11T162254Z_L4_highport.json": "f84b6b2ca5583f274f110eb5a9f78c6ad2433de499e62291c6d6d5470c43362c",
+  "env/2026-11-11T162305Z_L4_highport.json": "357f10421ab84d954e5ebd97c0af65058a2875286c43b6adee1f21cff169a62a",
+  "env/2026-11-17T193708Z_L4_highport.json": "7957c0a6daf0656fd0e29512cfb8be2ed06c7a7b98e7d139f33cbeb44bc0bc6e",
+  "env/2026-11-17T193743Z_L4_tarpit.json": "3f0bc6b9d1c41d6ec2756622eab892a5bc2aaf49d52e97d1d16a99a201d266e6",
+  "env/2026-11-17T193755Z_L4_tarpit.json": "8370f78c02ed9a23ccc203d86727fe21c8e164c12a36bb505d376c9197394509",
+  "env/2026-11-17T193804Z_L4_tarpit.json": "93ed460547be476978b25741df78653da4a954a5e23fe90bca71a6d14fbf1c40",
+  "env/2026-11-17T193948Z_L4_tarpit.json": "42ac323475f71cd776e3c945294a0a79520dac48b522077548c5b9b4423241e1",
+  "env/2026-11-24T171647Z_L4_tarpit.json": "1107a91e9f17ed5b1386998cd2b46749053ac8107e1a6cb2a3604e30f17decce",
+  "events.jsonl": "a5d3803be9861ab4dd2fead8cde3a1ace59dc29035132df0029f0c045f176695",
+  "stats.jsonl": "7ce6e4465aa8074bf37cbb5f89c8fbb4ef1477a71c3b4f0e8bc8c6a92a4aab0c"
+ }
+}

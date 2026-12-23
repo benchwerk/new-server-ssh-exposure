@@ -1,0 +1,34 @@
+{
+ "run": "2026-12-18_oci-micro-b_drift",
+ "vm": "oci-micro-b",
+ "round": "L0p",
+ "experiment": "drift",
+ "window_utc": [
+  "2026-12-18T04:56:38.602201+00:00",
+  "2026-12-23T15:44:20.869591+00:00"
+ ],
+ "events": 110352,
+ "stats_minutes": 7849,
+ "env_snapshots": [
+  "2026-12-17T183816Z_gap_port22.json",
+  "2026-12-18T045655Z_L0p_baseline.json",
+  "2026-12-18T045720Z_L0p_baseline.json",
+  "2026-12-23T154419Z_L0p_baseline.json"
+ ],
+ "recorder_versions": [
+  "0.2.12"
+ ],
+ "harness": "bench/",
+ "cut_at_utc": "2026-12-23T15:43:54+00:00",
+ "sha256": {
+  "env/2026-12-17T183816Z_gap_port22.json": "6581629c8b4fb8ee6a68d744f13aaa3081ecc1b9aae2a242725216bf713e1b3a",
+  "env/2026-12-18T045655Z_L0p_baseline.json": "6af14f23becc0f1fd4ff1da8461ed561c9a46783a1b2e001c3f557fd43c28422",
+  "env/2026-12-18T045720Z_L0p_baseline.json": "b61a30f58133db217df99f3fd29273bf36f28cbfbc6567e186f45a9df85b5ec0",
+  "env/2026-12-23T154419Z_L0p_baseline.json": "df139d1788bf23b4d0510939692af404c2bc473b2c4b2b1cc75d7aef363ae8f7",
+  "events.jsonl": "1306431104576d47ed88aeacc559493d2a981175c08f80c01df32b762d318876",
+  "stats.jsonl": "cf434d29ffc73f39351c1ad75121209482db064bed795065cd2d4e8347497898"
+ },
+ "redacted": {
+  "events.jsonl": "5 x the VM's own public IP in scanner greetings -> <vm-ip>; sha256 is of the redacted file"
+ }
+}

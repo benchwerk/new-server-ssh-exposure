@@ -1,0 +1,104 @@
+{
+ "measurement": "one key login per minute and VM from the controller (address exempt from every defence)",
+ "headline": {
+  "logins": 152612,
+  "failed": 1
+ },
+ "prediction": {
+  "legitimate_logins_refused": {
+   "predicted": 0,
+   "falsified_if": "any",
+   "measured": 1,
+   "falsified": true
+  }
+ },
+ "failed": [
+  {
+   "round": "L0",
+   "vm": "oci-micro-b",
+   "utc": "2026-10-06T10:26:03.159000+00:00"
+  }
+ ],
+ "per_round_vm": {
+  "L0 oci-micro-a": {
+   "logins": 10066,
+   "failed": 0,
+   "minutes_in_window": 10080
+  },
+  "L1 oci-micro-a": {
+   "logins": 11520,
+   "failed": 0,
+   "minutes_in_window": 11520
+  },
+  "L2 oci-micro-a": {
+   "logins": 11520,
+   "failed": 0,
+   "minutes_in_window": 11520
+  },
+  "L3 oci-micro-a": {
+   "logins": 11520,
+   "failed": 0,
+   "minutes_in_window": 11520
+  },
+  "L4 oci-micro-a": {
+   "logins": 11520,
+   "failed": 0,
+   "minutes_in_window": 11520
+  },
+  "L5 oci-micro-a": {
+   "logins": 11520,
+   "failed": 0,
+   "minutes_in_window": 11520
+  },
+  "L6 oci-micro-a": {
+   "logins": 4320,
+   "failed": 0,
+   "minutes_in_window": 4320
+  },
+  "L0p oci-micro-a": {
+   "logins": 4320,
+   "failed": 0,
+   "minutes_in_window": 4320
+  },
+  "L0 oci-micro-b": {
+   "logins": 10066,
+   "failed": 1,
+   "minutes_in_window": 10080
+  },
+  "L1 oci-micro-b": {
+   "logins": 11520,
+   "failed": 0,
+   "minutes_in_window": 11520
+  },
+  "L2 oci-micro-b": {
+   "logins": 11520,
+   "failed": 0,
+   "minutes_in_window": 11520
+  },
+  "L3 oci-micro-b": {
+   "logins": 11520,
+   "failed": 0,
+   "minutes_in_window": 11520
+  },
+  "L4 oci-micro-b": {
+   "logins": 11520,
+   "failed": 0,
+   "minutes_in_window": 11520
+  },
+  "L5 oci-micro-b": {
+   "logins": 11520,
+   "failed": 0,
+   "minutes_in_window": 11520
+  },
+  "L6 oci-micro-b": {
+   "logins": 4320,
+   "failed": 0,
+   "minutes_in_window": 4320
+  },
+  "L0p oci-micro-b": {
+   "logins": 4320,
+   "failed": 0,
+   "minutes_in_window": 4320
+  }
+ }
+}

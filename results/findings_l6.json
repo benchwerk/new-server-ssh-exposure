@@ -1,0 +1,185 @@
+{
+ "measurement": "L6 cloud firewall allowlist (OCI NSG, own /32s only) vs open, same days",
+ "runs": [
+  "2026-12-13_oci-micro-a_allowlist",
+  "2026-12-13_oci-micro-b_allowlist"
+ ],
+ "days": {
+  "measured": [
+   "2026-12-14",
+   "2026-12-15",
+   "2026-12-16"
+  ],
+  "excluded": "2026-12-13 (setup)"
+ },
+ "arms": {
+  "oci-micro-a": "allowlist: NSG bw-002-allowlist, TCP 22 and 47613 from 2 own /32s",
+  "oci-micro-b": "port22: NSG bw-002-open, TCP 22 and 47613 from 0.0.0.0/0"
+ },
+ "not_measured": "packets rejected at the cloud firewall (VCN flow logs not available on the Free Tier); the open VM's same-day counts stand in for what the allowlist kept out",
+ "scope": "2 OCI VM.Standard.E2.1.Micro (1 GB), eu-frankfurt-1, IPv4, OpenSSH 10.2 key-only on :22, PerSourcePenalties off, no ban tool",
+ "headline": {
+  "sessions_other_allowlist_total": 0,
+  "sessions_other_open_total": 1946,
+  "syn_other_allowlist_total": 0,
+  "syn_other_open_total": 4746,
+  "sessions_other_open_median_day": 649,
+  "attempts_other_open_total": 1461,
+  "own_logins_allowlist_total": 4323,
+  "own_logins_allowlist_min_day": 1441
+ },
+ "prediction": {
+  "sessions_other_allowlist": {
+   "predicted": "0 sessions from non-allowed sources",
+   "falsified_if": "any session from a non-allowed source",
+   "measured": 0,
+   "within_prediction": true,
+   "falsified": false
+  }
+ },
+ "per_arm": {
+  "allowlist": {
+   "sessions": {
+    "median": 0,
+    "min": 0,
+    "max": 0,
+    "n": 3
+   },
+   "syn": {
+    "median": 0,
+    "min": 0,
+    "max": 0,
+    "n": 3
+   },
+   "sources": {
+    "median": 0,
+    "min": 0,
+    "max": 0,
+    "n": 3
+   },
+   "attempts": {
+    "median": 0,
+    "min": 0,
+    "max": 0,
+    "n": 3
+   },
+   "own_logins": {
+    "median": 1441,
+    "min": 1441,
+    "max": 1441,
+    "n": 3
+   }
+  },
+  "port22": {
+   "sessions": {
+    "median": 649,
+    "min": 614,
+    "max": 683,
+    "n": 3
+   },
+   "syn": {
+    "median": 1459,
+    "min": 1431,
+    "max": 1856,
+    "n": 3
+   },
+   "sources": {
+    "median": 179,
+    "min": 170,
+    "max": 236,
+    "n": 3
+   },
+   "attempts": {
+    "median": 495,
+    "min": 450,
+    "max": 516,
+    "n": 3
+   },
+   "own_logins": {
+    "median": 1441,
+    "min": 1441,
+    "max": 1441,
+    "n": 3
+   }
+  }
+ },
+ "totals": {
+  "allowlist": {
+   "sessions": 0,
+   "syn": 0,
+   "sources": 0,
+   "attempts": 0,
+   "own_logins": 4323
+  },
+  "port22": {
+   "sessions": 1946,
+   "syn": 4746,
+   "sources": 585,
+   "attempts": 1461,
+   "own_logins": 4323
+  }
+ },
+ "per_vm_day": {
+  "oci-micro-a 2026-12-14": {
+   "arm": "allowlist",
+   "sessions": 0,
+   "syn": 0,
+   "syn_by_port": {},
+   "sources": 0,
+   "attempts": 0,
+   "own_logins": 1441
+  },
+  "oci-micro-a 2026-12-15": {
+   "arm": "allowlist",
+   "sessions": 0,
+   "syn": 0,
+   "syn_by_port": {},
+   "sources": 0,
+   "attempts": 0,
+   "own_logins": 1441
+  },
+  "oci-micro-a 2026-12-16": {
+   "arm": "allowlist",
+   "sessions": 0,
+   "syn": 0,
+   "syn_by_port": {},
+   "sources": 0,
+   "attempts": 0,
+   "own_logins": 1441
+  },
+  "oci-micro-b 2026-12-14": {
+   "arm": "port22",
+   "sessions": 614,
+   "syn": 1856,
+   "syn_by_port": {
+    "22": 1855,
+    "47613": 1
+   },
+   "sources": 179,
+   "attempts": 450,
+   "own_logins": 1441
+  },
+  "oci-micro-b 2026-12-15": {
+   "arm": "port22",
+   "sessions": 649,
+   "syn": 1431,
+   "syn_by_port": {
+    "22": 1431
+   },
+   "sources": 170,
+   "attempts": 495,
+   "own_logins": 1441
+  },
+  "oci-micro-b 2026-12-16": {
+   "arm": "port22",
+   "sessions": 683,
+   "syn": 1459,
+   "syn_by_port": {
+    "22": 1459
+   },
+   "sources": 236,
+   "attempts": 516,
+   "own_logins": 1441
+  }
+ }
+}

@@ -1,0 +1,464 @@
+{
+ "measurement": "D time to detect own harmless test events: auditd vs AIDE (hourly)",
+ "runs": [
+  "2026-12-17_oci-micro-a_detection",
+  "2026-12-17_oci-micro-a_detection-events"
+ ],
+ "events_per_type": 5,
+ "gap_s": 600,
+ "scope": "1 OCI VM.Standard.E2.1.Micro (1 GB), Ubuntu 26.04, auditd and AIDE from the Ubuntu archive, rules in bench/server/d_install.sh, VM's own clock for both times",
+ "headline": {
+  "auditd_median_s": 0.0224,
+  "auditd_max_s": 0.1739,
+  "auditd_missed": 0,
+  "auditd_events": 30,
+  "aide_check_duration_median_s": 740.3,
+  "aide_checks": 9,
+  "aide_interval_s": 3600
+ },
+ "prediction": {
+  "auditd": {
+   "predicted": "under 2 s for all 6 event types",
+   "falsified_if": "above 10 s",
+   "measured_max_s": 0.1739,
+   "missed": 0,
+   "within_prediction": true,
+   "falsified": false
+  },
+  "aide": {
+   "predicted": "equals the cron interval (design parameter)",
+   "falsified_if": "n/a",
+   "measured": {
+    "user": {
+     "rep1": 3949.0,
+     "rep5": null
+    },
+    "suid": {
+     "rep1": 3348.3,
+     "rep5": 3373.4
+    },
+    "sshd": {
+     "rep1": 2748.3,
+     "rep5": null
+    },
+    "cron": {
+     "rep1": null,
+     "rep5": 2173.4
+    },
+    "canary": "not visible to AIDE by design (nothing on disk changes)",
+    "egress": "not visible to AIDE by design (nothing on disk changes)"
+   }
+  }
+ },
+ "auditd_per_type": {
+  "user": {
+   "time_s": {
+    "median": 0.0916,
+    "min": 0.0756,
+    "max": 0.1739,
+    "n": 5
+   },
+   "missed": 0,
+   "n": 5
+  },
+  "suid": {
+   "time_s": {
+    "median": 0.0151,
+    "min": 0.0093,
+    "max": 0.0255,
+    "n": 5
+   },
+   "missed": 0,
+   "n": 5
+  },
+  "sshd": {
+   "time_s": {
+    "median": 0.0142,
+    "min": 0.0086,
+    "max": 0.0158,
+    "n": 5
+   },
+   "missed": 0,
+   "n": 5
+  },
+  "cron": {
+   "time_s": {
+    "median": 0.0224,
+    "min": 0.0153,
+    "max": 0.0238,
+    "n": 5
+   },
+   "missed": 0,
+   "n": 5
+  },
+  "canary": {
+   "time_s": {
+    "median": 0.0132,
+    "min": 0.0109,
+    "max": 0.0273,
+    "n": 5
+   },
+   "missed": 0,
+   "n": 5
+  },
+  "egress": {
+   "time_s": {
+    "median": 0.0354,
+    "min": 0.0279,
+    "max": 0.0436,
+    "n": 5
+   },
+   "missed": 0,
+   "n": 5
+  }
+ },
+ "aide_per_type": {
+  "user": {
+   "rep1": 3949.0,
+   "rep5": null
+  },
+  "suid": {
+   "rep1": 3348.3,
+   "rep5": 3373.4
+  },
+  "sshd": {
+   "rep1": 2748.3,
+   "rep5": null
+  },
+  "cron": {
+   "rep1": null,
+   "rep5": 2173.4
+  },
+  "canary": "not visible to AIDE by design (nothing on disk changes)",
+  "egress": "not visible to AIDE by design (nothing on disk changes)"
+ },
+ "aide_checks": [
+  {
+   "t0": 1797537601.5588844,
+   "duration_s": 789.7,
+   "entries_reported": 58
+  },
+  {
+   "t0": 1797541201.6674418,
+   "duration_s": 712.4,
+   "entries_reported": 82
+  },
+  {
+   "t0": 1797544801.3556666,
+   "duration_s": 734.0,
+   "entries_reported": 82
+  },
+  {
+   "t0": 1797548401.6372075,
+   "duration_s": 725.3,
+   "entries_reported": 82
+  },
+  {
+   "t0": 1797552001.3461916,
+   "duration_s": 731.7,
+   "entries_reported": 90
+  },
+  {
+   "t0": 1797555601.4470794,
+   "duration_s": 740.3,
+   "entries_reported": 99
+  },
+  {
+   "t0": 1797559201.0638456,
+   "duration_s": 740.9,
+   "entries_reported": 99
+  },
+  {
+   "t0": 1797562801.2618327,
+   "duration_s": 746.7,
+   "entries_reported": 99
+  },
+  {
+   "t0": 1797566401.2399507,
+   "duration_s": 761.4,
+   "entries_reported": 99
+  }
+ ],
+ "per_event": [
+  {
+   "type": "user",
+   "rep": 1,
+   "t": 1797537965.063015,
+   "auditd_s": 0.1739,
+   "auditd_record_s": 0.102,
+   "auditd_lines": 8,
+   "aide_s": 3949.0,
+   "aide_check_start_wait_s": 3236.6
+  },
+  {
+   "type": "suid",
+   "rep": 1,
+   "t": 1797538565.756867,
+   "auditd_s": 0.0093,
+   "auditd_record_s": 0.0051,
+   "auditd_lines": 1,
+   "aide_s": 3348.3,
+   "aide_check_start_wait_s": 2635.9
+  },
+  {
+   "type": "sshd",
+   "rep": 1,
+   "t": 1797539165.7935946,
+   "auditd_s": 0.0131,
+   "auditd_record_s": 0.0024,
+   "auditd_lines": 2,
+   "aide_s": 2748.3,
+   "aide_check_start_wait_s": 2035.9
+  },
+  {
+   "type": "cron",
+   "rep": 1,
+   "t": 1797539765.852139,
+   "auditd_s": 0.0153,
+   "auditd_record_s": 0.0009,
+   "auditd_lines": 1,
+   "aide_s": null,
+   "aide_check_start_wait_s": null
+  },
+  {
+   "type": "canary",
+   "rep": 1,
+   "t": 1797540365.8846607,
+   "auditd_s": 0.0218,
+   "auditd_record_s": 0.0063,
+   "auditd_lines": 1
+  },
+  {
+   "type": "egress",
+   "rep": 1,
+   "t": 1797540965.9107983,
+   "auditd_s": 0.0354,
+   "auditd_record_s": 0.0282,
+   "auditd_lines": 1
+  },
+  {
+   "type": "user",
+   "rep": 2,
+   "t": 1797541565.9614964,
+   "auditd_s": 0.0756,
+   "auditd_record_s": 0.0225,
+   "auditd_lines": 8,
+   "aide_s": null,
+   "aide_check_start_wait_s": null
+  },
+  {
+   "type": "suid",
+   "rep": 2,
+   "t": 1797542166.4745014,
+   "auditd_s": 0.0151,
+   "auditd_record_s": 0.0065,
+   "auditd_lines": 1,
+   "aide_s": null,
+   "aide_check_start_wait_s": null
+  },
+  {
+   "type": "sshd",
+   "rep": 2,
+   "t": 1797542766.513837,
+   "auditd_s": 0.0143,
+   "auditd_record_s": 0.0022,
+   "auditd_lines": 1,
+   "aide_s": null,
+   "aide_check_start_wait_s": null
+  },
+  {
+   "type": "cron",
+   "rep": 2,
+   "t": 1797543366.5711339,
+   "auditd_s": 0.0225,
+   "auditd_record_s": 0.0009,
+   "auditd_lines": 1,
+   "aide_s": null,
+   "aide_check_start_wait_s": null
+  },
+  {
+   "type": "canary",
+   "rep": 2,
+   "t": 1797543966.5998437,
+   "auditd_s": 0.0273,
+   "auditd_record_s": 0.0062,
+   "auditd_lines": 1
+  },
+  {
+   "type": "egress",
+   "rep": 2,
+   "t": 1797544566.6268034,
+   "auditd_s": 0.0436,
+   "auditd_record_s": 0.0272,
+   "auditd_lines": 1
+  },
+  {
+   "type": "user",
+   "rep": 3,
+   "t": 1797545166.6758432,
+   "auditd_s": 0.0813,
+   "auditd_record_s": 0.0712,
+   "auditd_lines": 8,
+   "aide_s": null,
+   "aide_check_start_wait_s": null
+  },
+  {
+   "type": "suid",
+   "rep": 3,
+   "t": 1797545767.1734366,
+   "auditd_s": 0.0255,
+   "auditd_record_s": 0.0066,
+   "auditd_lines": 1,
+   "aide_s": null,
+   "aide_check_start_wait_s": null
+  },
+  {
+   "type": "sshd",
+   "rep": 3,
+   "t": 1797546367.2078774,
+   "auditd_s": 0.0158,
+   "auditd_record_s": 0.0011,
+   "auditd_lines": 2,
+   "aide_s": null,
+   "aide_check_start_wait_s": null
+  },
+  {
+   "type": "cron",
+   "rep": 3,
+   "t": 1797546967.2603242,
+   "auditd_s": 0.0209,
+   "auditd_record_s": 0.0027,
+   "auditd_lines": 1,
+   "aide_s": null,
+   "aide_check_start_wait_s": null
+  },
+  {
+   "type": "canary",
+   "rep": 3,
+   "t": 1797547567.2891755,
+   "auditd_s": 0.0132,
+   "auditd_record_s": 0.0058,
+   "auditd_lines": 1
+  },
+  {
+   "type": "egress",
+   "rep": 3,
+   "t": 1797548167.3153799,
+   "auditd_s": 0.0424,
+   "auditd_record_s": 0.0276,
+   "auditd_lines": 1
+  },
+  {
+   "type": "user",
+   "rep": 4,
+   "t": 1797548767.3657424,
+   "auditd_s": 0.0916,
+   "auditd_record_s": 0.0843,
+   "auditd_lines": 8,
+   "aide_s": null,
+   "aide_check_start_wait_s": null
+  },
+  {
+   "type": "suid",
+   "rep": 4,
+   "t": 1797549367.9570107,
+   "auditd_s": 0.0238,
+   "auditd_record_s": 0.006,
+   "auditd_lines": 1,
+   "aide_s": null,
+   "aide_check_start_wait_s": null
+  },
+  {
+   "type": "sshd",
+   "rep": 4,
+   "t": 1797549967.9901338,
+   "auditd_s": 0.0142,
+   "auditd_record_s": 0.0009,
+   "auditd_lines": 2,
+   "aide_s": null,
+   "aide_check_start_wait_s": null
+  },
+  {
+   "type": "cron",
+   "rep": 4,
+   "t": 1797550568.0436084,
+   "auditd_s": 0.0238,
+   "auditd_record_s": 0.0024,
+   "auditd_lines": 1,
+   "aide_s": null,
+   "aide_check_start_wait_s": null
+  },
+  {
+   "type": "canary",
+   "rep": 4,
+   "t": 1797551168.0730023,
+   "auditd_s": 0.013,
+   "auditd_record_s": 0.005,
+   "auditd_lines": 1
+  },
+  {
+   "type": "egress",
+   "rep": 4,
+   "t": 1797551768.0966291,
+   "auditd_s": 0.0279,
+   "auditd_record_s": 0.0244,
+   "auditd_lines": 1
+  },
+  {
+   "type": "user",
+   "rep": 5,
+   "t": 1797552368.1433103,
+   "auditd_s": 0.0938,
+   "auditd_record_s": 0.0127,
+   "auditd_lines": 4,
+   "aide_s": null,
+   "aide_check_start_wait_s": null
+  },
+  {
+   "type": "suid",
+   "rep": 5,
+   "t": 1797552968.363883,
+   "auditd_s": 0.0145,
+   "auditd_record_s": 0.0061,
+   "auditd_lines": 1,
+   "aide_s": 3373.4,
+   "aide_check_start_wait_s": 2633.1
+  },
+  {
+   "type": "sshd",
+   "rep": 5,
+   "t": 1797553568.382274,
+   "auditd_s": 0.0086,
+   "auditd_record_s": 0.0007,
+   "auditd_lines": 1,
+   "aide_s": null,
+   "aide_check_start_wait_s": null
+  },
+  {
+   "type": "cron",
+   "rep": 5,
+   "t": 1797554168.405966,
+   "auditd_s": 0.0224,
+   "auditd_record_s": 0.003,
+   "auditd_lines": 1,
+   "aide_s": 2173.4,
+   "aide_check_start_wait_s": 1433.0
+  },
+  {
+   "type": "canary",
+   "rep": 5,
+   "t": 1797554768.4202344,
+   "auditd_s": 0.0109,
+   "auditd_record_s": 0.0048,
+   "auditd_lines": 1
+  },
+  {
+   "type": "egress",
+   "rep": 5,
+   "t": 1797555368.4449227,
+   "auditd_s": 0.0282,
+   "auditd_record_s": 0.0261,
+   "auditd_lines": 1
+  }
+ ]
+}

@@ -1,0 +1,649 @@
+{
+ "measurement": "L2 fail2ban 1.1.1 vs CrowdSec v1.8.1 + nftables bouncer, live crossover",
+ "runs": [
+  "2026-10-21_oci-micro-a_ban-tools",
+  "2026-10-21_oci-micro-b_ban-tools"
+ ],
+ "phases": {
+  "1": "2026-10-22..25: fail2ban on oci-micro-a, CrowdSec on oci-micro-b",
+  "2": "2026-10-27..30: swapped",
+  "excluded": "2026-10-26 (changeover)"
+ },
+ "scope": "2 OCI VM.Standard.E2.1.Micro (1 GB), eu-frankfurt-1, IPv4, port 22, key-only sshd, PerSourcePenalties off, tools on upstream defaults (fail2ban mode normal; CrowdSec not enrolled), own IPs ignored/whitelisted",
+ "headline": {
+  "fail2ban_memory_mb_median": 23.248,
+  "crowdsec_bouncer_memory_mb_median": 193.184,
+  "crowdsec_to_fail2ban_memory_ratio": 8.31,
+  "fail2ban_cpu_s_per_day_median": 70.95,
+  "crowdsec_bouncer_cpu_s_per_day_median": 89.1,
+  "fail2ban_bans_per_day_median": 30.5,
+  "crowdsec_bans_per_day_median": 7.0,
+  "bans_of_own_ips": 0,
+  "replay_vs_live_bans_matched": {
+   "oci-micro-a_phase1": [
+    76,
+    122
+   ],
+   "oci-micro-a_phase2": [
+    20,
+    25
+   ],
+   "oci-micro-b_phase1": [
+    35,
+    39
+   ],
+   "oci-micro-b_phase2": [
+    120,
+    120
+   ]
+  },
+  "replay_vs_live_sources_both": {
+   "oci-micro-a_phase1": [
+    62,
+    73
+   ],
+   "oci-micro-a_phase2": [
+    19,
+    19
+   ],
+   "oci-micro-b_phase1": [
+    33,
+    33
+   ],
+   "oci-micro-b_phase2": [
+    69,
+    69
+   ]
+  }
+ },
+ "prediction": {
+  "fail2ban_memory_mb": {
+   "predicted": "30-60 MB (RSS, steady state)",
+   "falsified_if": "above 100 MB",
+   "measured": {
+    "median": 23.248,
+    "min": 22.703,
+    "max": 23.637,
+    "n": 8
+   },
+   "within_prediction": false,
+   "falsified": false,
+   "note": "cgroup memory incl. page cache (upper bound on RSS)"
+  },
+  "crowdsec_bouncer_memory_mb": {
+   "predicted": "120-220 MB (about 3-5x fail2ban)",
+   "falsified_if": "below 2x fail2ban",
+   "measured": {
+    "median": 193.184,
+    "min": 173.422,
+    "max": 247.912,
+    "n": 8
+   },
+   "within_prediction": true,
+   "falsified": false,
+   "note": "cgroup memory incl. page cache (upper bound on RSS)"
+  }
+ },
+ "per_tool": {
+  "fail2ban": {
+   "memory_mb_median": {
+    "median": 23.248,
+    "min": 22.703,
+    "max": 23.637,
+    "n": 8
+   },
+   "memory_mb_max": {
+    "median": 23.85,
+    "min": 23.1,
+    "max": 24.1,
+    "n": 8
+   },
+   "memory_peak_mb": {
+    "median": 26.65,
+    "min": 26.1,
+    "max": 27.0,
+    "n": 8
+   },
+   "cpu_s": {
+    "median": 70.95,
+    "min": 67.6,
+    "max": 73.9,
+    "n": 8
+   },
+   "bans": {
+    "median": 30.5,
+    "min": 12,
+    "max": 58,
+    "n": 8
+   },
+   "banned_sources": {
+    "median": 17.0,
+    "min": 10,
+    "max": 38,
+    "n": 8
+   },
+   "sessions": {
+    "median": 1949.0,
+    "min": 1291,
+    "max": 2594,
+    "n": 8
+   },
+   "attempts": {
+    "median": 1734.0,
+    "min": 1097,
+    "max": 2406,
+    "n": 8
+   },
+   "preauth_s": {
+    "median": 12397.5,
+    "min": 7286.2,
+    "max": 15489.9,
+    "n": 8
+   },
+   "syn": {
+    "median": 3006.0,
+    "min": 2401,
+    "max": 3310,
+    "n": 8
+   }
+  },
+  "crowdsec": {
+   "memory_mb_median": {
+    "median": 193.184,
+    "min": 173.422,
+    "max": 247.912,
+    "n": 8
+   },
+   "memory_mb_max": {
+    "median": 200.05,
+    "min": 184.8,
+    "max": 252.0,
+    "n": 8
+   },
+   "memory_peak_mb": {
+    "median": 226.7,
+    "min": 190.2,
+    "max": 255.1,
+    "n": 8
+   },
+   "cpu_s": {
+    "median": 89.1,
+    "min": 85.3,
+    "max": 91.5,
+    "n": 8
+   },
+   "bans": {
+    "median": 7.0,
+    "min": 2,
+    "max": 14,
+    "n": 8
+   },
+   "banned_sources": {
+    "median": 5.5,
+    "min": 2,
+    "max": 14,
+    "n": 8
+   },
+   "sessions": {
+    "median": 1786.0,
+    "min": 1298,
+    "max": 2501,
+    "n": 8
+   },
+   "attempts": {
+    "median": 1568.5,
+    "min": 1069,
+    "max": 2310,
+    "n": 8
+   },
+   "preauth_s": {
+    "median": 10340.3,
+    "min": 8033.7,
+    "max": 17480.4,
+    "n": 8
+   },
+   "syn": {
+    "median": 2495.0,
+    "min": 2197,
+    "max": 3804,
+    "n": 8
+   }
+  }
+ },
+ "per_vm_day": {
+  "oci-micro-a 2026-10-22": {
+   "tool": "fail2ban",
+   "memory_mb_median": 22.703,
+   "memory_mb_max": 23.1,
+   "memory_peak_mb": 26.1,
+   "cpu_s": 69.9,
+   "minutes_sampled": 1440,
+   "minutes_expected": 1440,
+   "sessions": 2051,
+   "attempts": 1813,
+   "preauth_s": 12399.3,
+   "syn": 3310,
+   "bans": 58,
+   "banned_sources": 38,
+   "bans_of_own_ips": 0
+  },
+  "oci-micro-b 2026-10-22": {
+   "tool": "crowdsec",
+   "memory_mb_median": 175.721,
+   "memory_mb_max": 189.4,
+   "memory_peak_mb": 190.2,
+   "cpu_s": 89.7,
+   "minutes_sampled": 1440,
+   "minutes_expected": 1440,
+   "sessions": 1502,
+   "attempts": 1279,
+   "preauth_s": 17204.2,
+   "syn": 2380,
+   "bans": 14,
+   "banned_sources": 14,
+   "bans_of_own_ips": 0
+  },
+  "oci-micro-a 2026-10-23": {
+   "tool": "fail2ban",
+   "memory_mb_median": 22.93,
+   "memory_mb_max": 24.1,
+   "memory_peak_mb": 26.2,
+   "cpu_s": 70.7,
+   "minutes_sampled": 1440,
+   "minutes_expected": 1440,
+   "sessions": 2353,
+   "attempts": 2106,
+   "preauth_s": 14372.2,
+   "syn": 3172,
+   "bans": 35,
+   "banned_sources": 23,
+   "bans_of_own_ips": 0
+  },
+  "oci-micro-b 2026-10-23": {
+   "tool": "crowdsec",
+   "memory_mb_median": 190.842,
+   "memory_mb_max": 197.6,
+   "memory_peak_mb": 198.3,
+   "cpu_s": 91.5,
+   "minutes_sampled": 1440,
+   "minutes_expected": 1440,
+   "sessions": 2123,
+   "attempts": 1860,
+   "preauth_s": 17480.4,
+   "syn": 2922,
+   "bans": 13,
+   "banned_sources": 12,
+   "bans_of_own_ips": 0
+  },
+  "oci-micro-a 2026-10-24": {
+   "tool": "fail2ban",
+   "memory_mb_median": 22.91,
+   "memory_mb_max": 23.2,
+   "memory_peak_mb": 26.2,
+   "cpu_s": 67.6,
+   "minutes_sampled": 1440,
+   "minutes_expected": 1440,
+   "sessions": 2443,
+   "attempts": 2177,
+   "preauth_s": 15489.9,
+   "syn": 3125,
+   "bans": 17,
+   "banned_sources": 14,
+   "bans_of_own_ips": 0
+  },
+  "oci-micro-b 2026-10-24": {
+   "tool": "crowdsec",
+   "memory_mb_median": 173.422,
+   "memory_mb_max": 192.1,
+   "memory_peak_mb": 198.3,
+   "cpu_s": 88.8,
+   "minutes_sampled": 1440,
+   "minutes_expected": 1440,
+   "sessions": 1638,
+   "attempts": 1361,
+   "preauth_s": 11329.6,
+   "syn": 2509,
+   "bans": 2,
+   "banned_sources": 2,
+   "bans_of_own_ips": 0
+  },
+  "oci-micro-a 2026-10-25": {
+   "tool": "fail2ban",
+   "memory_mb_median": 23.09,
+   "memory_mb_max": 23.4,
+   "memory_peak_mb": 26.4,
+   "cpu_s": 68.3,
+   "minutes_sampled": 1440,
+   "minutes_expected": 1440,
+   "sessions": 2594,
+   "attempts": 2406,
+   "preauth_s": 11587.6,
+   "syn": 3277,
+   "bans": 12,
+   "banned_sources": 10,
+   "bans_of_own_ips": 0
+  },
+  "oci-micro-b 2026-10-25": {
+   "tool": "crowdsec",
+   "memory_mb_median": 175.352,
+   "memory_mb_max": 184.8,
+   "memory_peak_mb": 198.3,
+   "cpu_s": 89.4,
+   "minutes_sampled": 1440,
+   "minutes_expected": 1440,
+   "sessions": 1298,
+   "attempts": 1069,
+   "preauth_s": 9264.4,
+   "syn": 2197,
+   "bans": 10,
+   "banned_sources": 7,
+   "bans_of_own_ips": 0
+  },
+  "oci-micro-a 2026-10-27": {
+   "tool": "crowdsec",
+   "memory_mb_median": 247.912,
+   "memory_mb_max": 252.0,
+   "memory_peak_mb": 255.1,
+   "cpu_s": 85.3,
+   "minutes_sampled": 1440,
+   "minutes_expected": 1440,
+   "sessions": 1767,
+   "attempts": 1537,
+   "preauth_s": 9616.0,
+   "syn": 2452,
+   "bans": 5,
+   "banned_sources": 5,
+   "bans_of_own_ips": 0
+  },
+  "oci-micro-b 2026-10-27": {
+   "tool": "fail2ban",
+   "memory_mb_median": 23.406,
+   "memory_mb_max": 23.8,
+   "memory_peak_mb": 26.9,
+   "cpu_s": 73.9,
+   "minutes_sampled": 1440,
+   "minutes_expected": 1440,
+   "sessions": 1847,
+   "attempts": 1655,
+   "preauth_s": 12400.4,
+   "syn": 2887,
+   "bans": 33,
+   "banned_sources": 19,
+   "bans_of_own_ips": 0
+  },
+  "oci-micro-a 2026-10-28": {
+   "tool": "crowdsec",
+   "memory_mb_median": 221.85,
+   "memory_mb_max": 239.9,
+   "memory_peak_mb": 255.1,
+   "cpu_s": 87.0,
+   "minutes_sampled": 1440,
+   "minutes_expected": 1440,
+   "sessions": 1805,
+   "attempts": 1600,
+   "preauth_s": 8850.0,
+   "syn": 2481,
+   "bans": 7,
+   "banned_sources": 5,
+   "bans_of_own_ips": 0
+  },
+  "oci-micro-b 2026-10-28": {
+   "tool": "fail2ban",
+   "memory_mb_median": 23.551,
+   "memory_mb_max": 23.9,
+   "memory_peak_mb": 26.9,
+   "cpu_s": 71.2,
+   "minutes_sampled": 1440,
+   "minutes_expected": 1440,
+   "sessions": 1486,
+   "attempts": 1246,
+   "preauth_s": 11337.8,
+   "syn": 2443,
+   "bans": 34,
+   "banned_sources": 15,
+   "bans_of_own_ips": 0
+  },
+  "oci-micro-a 2026-10-29": {
+   "tool": "crowdsec",
+   "memory_mb_median": 195.525,
+   "memory_mb_max": 202.5,
+   "memory_peak_mb": 255.1,
+   "cpu_s": 86.7,
+   "minutes_sampled": 1440,
+   "minutes_expected": 1440,
+   "sessions": 1976,
+   "attempts": 1767,
+   "preauth_s": 8033.7,
+   "syn": 2960,
+   "bans": 6,
+   "banned_sources": 4,
+   "bans_of_own_ips": 0
+  },
+  "oci-micro-b 2026-10-29": {
+   "tool": "fail2ban",
+   "memory_mb_median": 23.613,
+   "memory_mb_max": 23.9,
+   "memory_peak_mb": 27.0,
+   "cpu_s": 71.9,
+   "minutes_sampled": 1440,
+   "minutes_expected": 1440,
+   "sessions": 1291,
+   "attempts": 1097,
+   "preauth_s": 7286.2,
+   "syn": 2401,
+   "bans": 28,
+   "banned_sources": 14,
+   "bans_of_own_ips": 0
+  },
+  "oci-micro-a 2026-10-30": {
+   "tool": "crowdsec",
+   "memory_mb_median": 198.803,
+   "memory_mb_max": 216.7,
+   "memory_peak_mb": 255.1,
+   "cpu_s": 91.0,
+   "minutes_sampled": 1440,
+   "minutes_expected": 1440,
+   "sessions": 2501,
+   "attempts": 2310,
+   "preauth_s": 11064.6,
+   "syn": 3804,
+   "bans": 7,
+   "banned_sources": 6,
+   "bans_of_own_ips": 0
+  },
+  "oci-micro-b 2026-10-30": {
+   "tool": "fail2ban",
+   "memory_mb_median": 23.637,
+   "memory_mb_max": 23.9,
+   "memory_peak_mb": 27.0,
+   "cpu_s": 73.4,
+   "minutes_sampled": 1440,
+   "minutes_expected": 1440,
+   "sessions": 1620,
+   "attempts": 1385,
+   "preauth_s": 12395.7,
+   "syn": 2636,
+   "bans": 25,
+   "banned_sources": 23,
+   "bans_of_own_ips": 0
+  }
+ },
+ "same_day_crowdsec_vs_fail2ban": {
+  "sessions": {
+   "per_day_crowdsec_vs_fail2ban": {
+    "2026-10-22": -0.2677,
+    "2026-10-23": -0.0977,
+    "2026-10-24": -0.3295,
+    "2026-10-25": -0.4996,
+    "2026-10-27": -0.0433,
+    "2026-10-28": 0.2147,
+    "2026-10-29": 0.5306,
+    "2026-10-30": 0.5438
+   },
+   "summary": {
+    "median": -0.07,
+    "min": -0.5,
+    "max": 0.544,
+    "n": 8
+   }
+  },
+  "attempts": {
+   "per_day_crowdsec_vs_fail2ban": {
+    "2026-10-22": -0.2945,
+    "2026-10-23": -0.1168,
+    "2026-10-24": -0.3748,
+    "2026-10-25": -0.5557,
+    "2026-10-27": -0.0713,
+    "2026-10-28": 0.2841,
+    "2026-10-29": 0.6108,
+    "2026-10-30": 0.6679
+   },
+   "summary": {
+    "median": -0.094,
+    "min": -0.556,
+    "max": 0.668,
+    "n": 8
+   }
+  },
+  "preauth_s": {
+   "per_day_crowdsec_vs_fail2ban": {
+    "2026-10-22": 0.3875,
+    "2026-10-23": 0.2163,
+    "2026-10-24": -0.2686,
+    "2026-10-25": -0.2005,
+    "2026-10-27": -0.2245,
+    "2026-10-28": -0.2194,
+    "2026-10-29": 0.1026,
+    "2026-10-30": -0.1074
+   },
+   "summary": {
+    "median": -0.154,
+    "min": -0.269,
+    "max": 0.388,
+    "n": 8
+   }
+  },
+  "syn": {
+   "per_day_crowdsec_vs_fail2ban": {
+    "2026-10-22": -0.281,
+    "2026-10-23": -0.0788,
+    "2026-10-24": -0.1971,
+    "2026-10-25": -0.3296,
+    "2026-10-27": -0.1507,
+    "2026-10-28": 0.0156,
+    "2026-10-29": 0.2328,
+    "2026-10-30": 0.4431
+   },
+   "summary": {
+    "median": -0.115,
+    "min": -0.33,
+    "max": 0.443,
+    "n": 8
+   }
+  }
+ },
+ "replay_vs_live": {
+  "oci-micro-a_phase1": {
+   "vm": "oci-micro-a",
+   "phase": 1,
+   "tool": "fail2ban",
+   "window": [
+    "2026-10-22",
+    "2026-10-26"
+   ],
+   "lines_rebuilt": 25787,
+   "bans_live": 122,
+   "bans_replay": 125,
+   "bans_matched": 76,
+   "bans_only_live": 46,
+   "bans_only_replay": 49,
+   "sources_live": 73,
+   "sources_replay": 64,
+   "sources_both": 62,
+   "matched_abs_dt_s": {
+    "median": 0.5563809871673584,
+    "max": 1.2514100074768066
+   },
+   "tolerance_s": 60
+  },
+  "oci-micro-a_phase2": {
+   "vm": "oci-micro-a",
+   "phase": 2,
+   "tool": "crowdsec",
+   "window": [
+    "2026-10-27",
+    "2026-10-31"
+   ],
+   "lines_rebuilt": 20678,
+   "bans_live": 25,
+   "bans_replay": 20,
+   "bans_matched": 20,
+   "bans_only_live": 5,
+   "bans_only_replay": 0,
+   "sources_live": 19,
+   "sources_replay": 19,
+   "sources_both": 19,
+   "matched_abs_dt_s": {
+    "median": 1.175995111465454,
+    "max": 3.5141708850860596
+   },
+   "tolerance_s": 60,
+   "replay_scenarios": {
+    "crowdsecurity/ssh-bf": 10,
+    "crowdsecurity/ssh-slow-bf": 10
+   },
+   "replay_iterations": 21
+  },
+  "oci-micro-b_phase1": {
+   "vm": "oci-micro-b",
+   "phase": 1,
+   "tool": "crowdsec",
+   "window": [
+    "2026-10-22",
+    "2026-10-26"
+   ],
+   "lines_rebuilt": 18101,
+   "bans_live": 39,
+   "bans_replay": 35,
+   "bans_matched": 35,
+   "bans_only_live": 4,
+   "bans_only_replay": 0,
+   "sources_live": 33,
+   "sources_replay": 33,
+   "sources_both": 33,
+   "matched_abs_dt_s": {
+    "median": 1.4995770454406738,
+    "max": 3.748065948486328
+   },
+   "tolerance_s": 60,
+   "replay_scenarios": {
+    "crowdsecurity/ssh-slow-bf": 27,
+    "crowdsecurity/ssh-bf": 8
+   },
+   "replay_iterations": 36
+  },
+  "oci-micro-b_phase2": {
+   "vm": "oci-micro-b",
+   "phase": 2,
+   "tool": "fail2ban",
+   "window": [
+    "2026-10-27",
+    "2026-10-31"
+   ],
+   "lines_rebuilt": 17621,
+   "bans_live": 120,
+   "bans_replay": 120,
+   "bans_matched": 120,
+   "bans_only_live": 0,
+   "bans_only_replay": 0,
+   "sources_live": 69,
+   "sources_replay": 69,
+   "sources_both": 69,
+   "matched_abs_dt_s": {
+    "median": 0.5594089031219482,
+    "max": 1.2083640098571777
+   },
+   "tolerance_s": 60
+  }
+ }
+}

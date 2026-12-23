@@ -1,0 +1,23 @@
+{
+ "vm": "oci-micro-b",
+ "phase": 2,
+ "tool": "fail2ban",
+ "window": [
+  "2026-10-27",
+  "2026-10-31"
+ ],
+ "lines_rebuilt": 17621,
+ "bans_live": 120,
+ "bans_replay": 120,
+ "bans_matched": 120,
+ "bans_only_live": 0,
+ "bans_only_replay": 0,
+ "sources_live": 69,
+ "sources_replay": 69,
+ "sources_both": 69,
+ "matched_abs_dt_s": {
+  "median": 0.5594089031219482,
+  "max": 1.2083640098571777
+ },
+ "tolerance_s": 60
+}

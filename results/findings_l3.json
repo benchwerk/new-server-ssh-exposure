@@ -1,0 +1,445 @@
+{
+ "measurement": "L3 sshd on :22 vs fixed high port 47613 (:22 closed to other sources), live crossover",
+ "runs": [
+  "2026-11-01_oci-micro-a_port-change",
+  "2026-11-01_oci-micro-b_port-change"
+ ],
+ "phases": {
+  "1": "2026-11-02..05: highport on oci-micro-a, port22 on oci-micro-b",
+  "2": "2026-11-07..10: swapped",
+  "excluded": "2026-11-06 (changeover)"
+ },
+ "scope": "2 OCI VM.Standard.E2.1.Micro (1 GB), eu-frankfurt-1, IPv4, key-only sshd, PerSourcePenalties off, no ban tool; closed port answers ICMP host-prohibited (the image's iptables default)",
+ "headline": {
+  "sessions_highport_vs_port22_median": -1.0,
+  "sessions_per_day_highport_median": 0.0,
+  "sessions_per_day_port22_median": 1194.0,
+  "syn_22_per_day_highport_median": 1237.5,
+  "syn_22_per_day_port22_median": 1987.5,
+  "syn_47613_total_highport_arm": 0,
+  "syn_47613_total_port22_arm": 1,
+  "first_syn_high_port_after_h": {
+   "oci-micro-a": null,
+   "oci-micro-b": null
+  },
+  "first_session_high_port_after_h": {
+   "oci-micro-a": null,
+   "oci-micro-b": null
+  },
+  "l0_aa_sessions_same_day_pct_range": [
+   -8.878,
+   68.8183
+  ]
+ },
+ "prediction": {
+  "sessions_highport_vs_port22": {
+   "predicted": "-90% or more",
+   "falsified_if": "reduction under 50%",
+   "measured": {
+    "median": -1.0,
+    "min": -1.0,
+    "max": -1.0,
+    "n": 8
+   },
+   "within_prediction": true,
+   "falsified": false
+  },
+  "first_contact_high_port": {
+   "predicted": "within 48 h",
+   "falsified_if": "none within the 8-day round",
+   "measured": {
+    "oci-micro-a": {
+     "after_h": null,
+     "censored_at_h": 115.03,
+     "count_in_window": 0
+    },
+    "oci-micro-b": {
+     "after_h": null,
+     "censored_at_h": 114.39,
+     "count_in_window": 0
+    }
+   },
+   "within_prediction": false,
+   "falsified": true,
+   "note": "per VM: hours from listener start to the first SYN from another source on the high port"
+  }
+ },
+ "per_arm": {
+  "highport": {
+   "sessions": {
+    "median": 0.0,
+    "min": 0,
+    "max": 0,
+    "n": 8
+   },
+   "sessions_22": {
+    "median": 0.0,
+    "min": 0,
+    "max": 0,
+    "n": 8
+   },
+   "sessions_47613": {
+    "median": 0.0,
+    "min": 0,
+    "max": 0,
+    "n": 8
+   },
+   "sources": {
+    "median": 0.0,
+    "min": 0,
+    "max": 0,
+    "n": 8
+   },
+   "syn_22": {
+    "median": 1237.5,
+    "min": 784,
+    "max": 3242,
+    "n": 8
+   },
+   "syn_47613": {
+    "median": 0.0,
+    "min": 0,
+    "max": 0,
+    "n": 8
+   },
+   "syn_sources_22": {
+    "median": 233.5,
+    "min": 179,
+    "max": 520,
+    "n": 8
+   },
+   "syn_sources_47613": {
+    "median": 0.0,
+    "min": 0,
+    "max": 0,
+    "n": 8
+   }
+  },
+  "port22": {
+   "sessions": {
+    "median": 1194.0,
+    "min": 960,
+    "max": 1527,
+    "n": 8
+   },
+   "sessions_22": {
+    "median": 1194.0,
+    "min": 960,
+    "max": 1527,
+    "n": 8
+   },
+   "sessions_47613": {
+    "median": 0.0,
+    "min": 0,
+    "max": 0,
+    "n": 8
+   },
+   "sources": {
+    "median": 268.0,
+    "min": 144,
+    "max": 357,
+    "n": 8
+   },
+   "syn_22": {
+    "median": 1987.5,
+    "min": 1606,
+    "max": 2173,
+    "n": 8
+   },
+   "syn_47613": {
+    "median": 0.0,
+    "min": 0,
+    "max": 1,
+    "n": 8
+   },
+   "syn_sources_22": {
+    "median": 366.5,
+    "min": 223,
+    "max": 433,
+    "n": 8
+   },
+   "syn_sources_47613": {
+    "median": 0.0,
+    "min": 0,
+    "max": 1,
+    "n": 8
+   }
+  }
+ },
+ "same_day_highport_vs_port22": {
+  "sessions": {
+   "per_day_highport_vs_port22": {
+    "2026-11-02": -1.0,
+    "2026-11-03": -1.0,
+    "2026-11-04": -1.0,
+    "2026-11-05": -1.0,
+    "2026-11-07": -1.0,
+    "2026-11-08": -1.0,
+    "2026-11-09": -1.0,
+    "2026-11-10": -1.0
+   },
+   "summary": {
+    "median": -1.0,
+    "min": -1.0,
+    "max": -1.0,
+    "n": 8
+   }
+  },
+  "sources": {
+   "per_day_highport_vs_port22": {
+    "2026-11-02": -1.0,
+    "2026-11-03": -1.0,
+    "2026-11-04": -1.0,
+    "2026-11-05": -1.0,
+    "2026-11-07": -1.0,
+    "2026-11-08": -1.0,
+    "2026-11-09": -1.0,
+    "2026-11-10": -1.0
+   },
+   "summary": {
+    "median": -1.0,
+    "min": -1.0,
+    "max": -1.0,
+    "n": 8
+   }
+  },
+  "syn_22": {
+   "per_day_highport_vs_port22": {
+    "2026-11-02": 0.617,
+    "2026-11-03": -0.1764,
+    "2026-11-04": -0.1704,
+    "2026-11-05": -0.1148,
+    "2026-11-07": -0.5832,
+    "2026-11-08": -0.6098,
+    "2026-11-09": -0.5832,
+    "2026-11-10": -0.4838
+   },
+   "summary": {
+    "median": -0.3301,
+    "min": -0.6098,
+    "max": 0.617,
+    "n": 8
+   }
+  }
+ },
+ "first_contact_high_port": {
+  "oci-micro-a": {
+   "window_utc": [
+    "2026-11-01T10:35:53",
+    "2026-11-06T05:37:34"
+   ],
+   "window_h": 115.03,
+   "syn": {
+    "after_h": null,
+    "censored_at_h": 115.03,
+    "count_in_window": 0
+   },
+   "session-open": {
+    "after_h": null,
+    "censored_at_h": 115.03,
+    "count_in_window": 0
+   }
+  },
+  "oci-micro-b": {
+   "window_utc": [
+    "2026-11-06T05:36:50",
+    "2026-11-11T00:00:00"
+   ],
+   "window_h": 114.39,
+   "syn": {
+    "after_h": null,
+    "censored_at_h": 114.39,
+    "count_in_window": 0
+   },
+   "session-open": {
+    "after_h": null,
+    "censored_at_h": 114.39,
+    "count_in_window": 0
+   }
+  }
+ },
+ "l0_aa_sessions_same_day_pct": {
+  "median": 36.7167,
+  "min": -8.878,
+  "max": 68.8183,
+  "n": 7
+ },
+ "per_vm_day": {
+  "oci-micro-a 2026-11-02": {
+   "arm": "highport",
+   "sessions": 0,
+   "sources": 0,
+   "sessions_22": 0,
+   "syn_22": 3242,
+   "syn_sources_22": 520,
+   "sessions_47613": 0,
+   "syn_47613": 0,
+   "syn_sources_47613": 0
+  },
+  "oci-micro-b 2026-11-02": {
+   "arm": "port22",
+   "sessions": 1245,
+   "sources": 220,
+   "sessions_22": 1245,
+   "syn_22": 2005,
+   "syn_sources_22": 288,
+   "sessions_47613": 0,
+   "syn_47613": 0,
+   "syn_sources_47613": 0
+  },
+  "oci-micro-a 2026-11-03": {
+   "arm": "highport",
+   "sessions": 0,
+   "sources": 0,
+   "sessions_22": 0,
+   "syn_22": 1723,
+   "syn_sources_22": 274,
+   "sessions_47613": 0,
+   "syn_47613": 0,
+   "syn_sources_47613": 0
+  },
+  "oci-micro-b 2026-11-03": {
+   "arm": "port22",
+   "sessions": 1168,
+   "sources": 169,
+   "sessions_22": 1168,
+   "syn_22": 2092,
+   "syn_sources_22": 256,
+   "sessions_47613": 0,
+   "syn_47613": 0,
+   "syn_sources_47613": 0
+  },
+  "oci-micro-a 2026-11-04": {
+   "arm": "highport",
+   "sessions": 0,
+   "sources": 0,
+   "sessions_22": 0,
+   "syn_22": 1733,
+   "syn_sources_22": 338,
+   "sessions_47613": 0,
+   "syn_47613": 0,
+   "syn_sources_47613": 0
+  },
+  "oci-micro-b 2026-11-04": {
+   "arm": "port22",
+   "sessions": 1102,
+   "sources": 164,
+   "sessions_22": 1102,
+   "syn_22": 2089,
+   "syn_sources_22": 351,
+   "sessions_47613": 0,
+   "syn_47613": 1,
+   "syn_sources_47613": 1
+  },
+  "oci-micro-a 2026-11-05": {
+   "arm": "highport",
+   "sessions": 0,
+   "sources": 0,
+   "sessions_22": 0,
+   "syn_22": 1627,
+   "syn_sources_22": 349,
+   "sessions_47613": 0,
+   "syn_47613": 0,
+   "syn_sources_47613": 0
+  },
+  "oci-micro-b 2026-11-05": {
+   "arm": "port22",
+   "sessions": 975,
+   "sources": 144,
+   "sessions_22": 975,
+   "syn_22": 1838,
+   "syn_sources_22": 223,
+   "sessions_47613": 0,
+   "syn_47613": 0,
+   "syn_sources_47613": 0
+  },
+  "oci-micro-a 2026-11-07": {
+   "arm": "port22",
+   "sessions": 1290,
+   "sources": 357,
+   "sessions_22": 1290,
+   "syn_22": 1970,
+   "syn_sources_22": 433,
+   "sessions_47613": 0,
+   "syn_47613": 0,
+   "syn_sources_47613": 0
+  },
+  "oci-micro-b 2026-11-07": {
+   "arm": "highport",
+   "sessions": 0,
+   "sources": 0,
+   "sessions_22": 0,
+   "syn_22": 821,
+   "syn_sources_22": 193,
+   "sessions_47613": 0,
+   "syn_47613": 0,
+   "syn_sources_47613": 0
+  },
+  "oci-micro-a 2026-11-08": {
+   "arm": "port22",
+   "sessions": 1527,
+   "sources": 337,
+   "sessions_22": 1527,
+   "syn_22": 2173,
+   "syn_sources_22": 414,
+   "sessions_47613": 0,
+   "syn_47613": 0,
+   "syn_sources_47613": 0
+  },
+  "oci-micro-b 2026-11-08": {
+   "arm": "highport",
+   "sessions": 0,
+   "sources": 0,
+   "sessions_22": 0,
+   "syn_22": 848,
+   "syn_sources_22": 184,
+   "sessions_47613": 0,
+   "syn_47613": 0,
+   "syn_sources_47613": 0
+  },
+  "oci-micro-a 2026-11-09": {
+   "arm": "port22",
+   "sessions": 1220,
+   "sources": 335,
+   "sessions_22": 1220,
+   "syn_22": 1881,
+   "syn_sources_22": 401,
+   "sessions_47613": 0,
+   "syn_47613": 0,
+   "syn_sources_47613": 0
+  },
+  "oci-micro-b 2026-11-09": {
+   "arm": "highport",
+   "sessions": 0,
+   "sources": 0,
+   "sessions_22": 0,
+   "syn_22": 784,
+   "syn_sources_22": 179,
+   "sessions_47613": 0,
+   "syn_47613": 0,
+   "syn_sources_47613": 0
+  },
+  "oci-micro-a 2026-11-10": {
+   "arm": "port22",
+   "sessions": 960,
+   "sources": 316,
+   "sessions_22": 960,
+   "syn_22": 1606,
+   "syn_sources_22": 382,
+   "sessions_47613": 0,
+   "syn_47613": 0,
+   "syn_sources_47613": 0
+  },
+  "oci-micro-b 2026-11-10": {
+   "arm": "highport",
+   "sessions": 0,
+   "sources": 0,
+   "sessions_22": 0,
+   "syn_22": 829,
+   "syn_sources_22": 193,
+   "sessions_47613": 0,
+   "syn_47613": 0,
+   "syn_sources_47613": 0
+  }
+ }
+}

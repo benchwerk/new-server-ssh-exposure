@@ -1,0 +1,22 @@
+# Oracle Services Network (OSN) IPv4 ranges, region eu-frankfurt-1.
+# Source: https://docs.oracle.com/en-us/iaas/tools/public_ip_ranges.json (last_updated_timestamp 2026-08-25T08:06:24.590745),
+# fetched 2026-09-29. Outbound HTTPS is allowed only to these ranges (oracle-cloud-agent and monitoring).
+92.4.240.0/20
+92.5.240.0/21
+92.5.248.0/22
+130.61.0.128/25
+130.61.2.128/25
+130.61.4.128/25
+134.70.40.0/21
+134.70.48.0/22
+138.1.0.0/22
+138.1.40.0/21
+138.1.64.0/22
+138.1.108.0/25
+140.91.16.0/22
+140.91.20.0/23
+147.154.128.0/19
+147.154.160.0/20
+147.154.176.0/21
+147.154.184.0/22
+147.154.189.128/25

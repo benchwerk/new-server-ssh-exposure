@@ -1,0 +1,30 @@
+{
+ "run": "2026-12-17_oci-micro-a_detection",
+ "vm": "oci-micro-a",
+ "round": "D",
+ "experiment": "detection",
+ "window_utc": [
+  "2026-12-17T18:38:27.411387+00:00",
+  "2026-12-18T04:51:27.524343+00:00"
+ ],
+ "events": 8991,
+ "stats_minutes": 532,
+ "env_snapshots": [
+  "2026-12-17T183756Z_gap_port22.json",
+  "2026-12-17T200026Z_D_detect.json"
+ ],
+ "recorder_versions": [
+  "0.2.12"
+ ],
+ "harness": "bench/",
+ "cut_at_utc": "2026-12-18T04:50:50+00:00",
+ "sha256": {
+  "env/2026-12-17T183756Z_gap_port22.json": "bf46ff10930aac06b1df19c204bd07cc242432459b4881a2931e190d69589c43",
+  "env/2026-12-17T200026Z_D_detect.json": "a2637e7935871eae0c97342fe2f845e575f0e0328835cedb5763c62a0ea1970f",
+  "events.jsonl": "7198e5460b18b664f3fa409e64ad3288f1ae500ac18282669d3fe307f1829569",
+  "stats.jsonl": "af7b4182a5dc13049e5d8dfc748b7c401f949357b4e56a324adf71df3d5ae416"
+ },
+ "redacted": {
+  "events.jsonl": "1 x the VM's own public IP in scanner greetings -> <vm-ip>; sha256 is of the redacted file"
+ }
+}

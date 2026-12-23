@@ -1,0 +1,111 @@
+{
+ "rows": [
+  {
+   "attempts": 786,
+   "attempts_refused": 0,
+   "attempts_refused_share": 0.0,
+   "defence": "none",
+   "preauth_s": 2115.6,
+   "preauth_s_refused": 0,
+   "preauth_s_refused_share": 0.0,
+   "sessions": 934,
+   "sessions_from_never_triggered_share": 1.0,
+   "sessions_refused": 0,
+   "sessions_refused_share": 0.0,
+   "sources": 125,
+   "sources_never_triggered": 125
+  },
+  {
+   "attempts": 786,
+   "attempts_refused": 109,
+   "attempts_refused_share": 0.1387,
+   "bans": 12,
+   "defence": "fail2ban normal defaults",
+   "preauth_s": 2115.6,
+   "preauth_s_refused": 245.3,
+   "preauth_s_refused_share": 0.116,
+   "sessions": 934,
+   "sessions_from_never_triggered_share": 0.7612,
+   "sessions_refused": 111,
+   "sessions_refused_share": 0.1188,
+   "sources": 125,
+   "sources_never_triggered": 120
+  },
+  {
+   "attempts": 786,
+   "attempts_refused": 197,
+   "attempts_refused_share": 0.2506,
+   "bans": 45,
+   "defence": "fail2ban aggressive defaults",
+   "preauth_s": 2115.6,
+   "preauth_s_refused": 497.0,
+   "preauth_s_refused_share": 0.2349,
+   "sessions": 934,
+   "sessions_from_never_triggered_share": 0.6552,
+   "sessions_refused": 200,
+   "sessions_refused_share": 0.2141,
+   "sources": 125,
+   "sources_never_triggered": 116
+  },
+  {
+   "attempts": 786,
+   "attempts_refused": 170,
+   "attempts_refused_share": 0.2163,
+   "bans": 5,
+   "defence": "fail2ban normal matched",
+   "preauth_s": 2115.6,
+   "preauth_s_refused": 419.4,
+   "preauth_s_refused_share": 0.1983,
+   "sessions": 934,
+   "sessions_from_never_triggered_share": 0.7612,
+   "sessions_refused": 173,
+   "sessions_refused_share": 0.1852,
+   "sources": 125,
+   "sources_never_triggered": 120
+  },
+  {
+   "attempts": 786,
+   "attempts_refused": 168,
+   "attempts_refused_share": 0.2137,
+   "bans": 5,
+   "defence": "crowdsec defaults",
+   "preauth_s": 2115.6,
+   "preauth_s_refused": 305.9,
+   "preauth_s_refused_share": 0.1446,
+   "scenarios": {
+    "crowdsecurity/ssh-bf": 3,
+    "crowdsecurity/ssh-slow-bf": 2
+   },
+   "sessions": 934,
+   "sessions_from_never_triggered_share": 0.7784,
+   "sessions_refused": 170,
+   "sessions_refused_share": 0.182,
+   "sources": 125,
+   "sources_never_triggered": 120
+  },
+  {
+   "attempts": 786,
+   "attempts_refused": 0,
+   "attempts_refused_share": 0.0,
+   "defence": "PerSourcePenalties (simulator)",
+   "preauth_s": 2115.6,
+   "preauth_s_refused": 0,
+   "preauth_s_refused_share": 0.0,
+   "sessions": 934,
+   "sessions_from_never_triggered_share": 1.0,
+   "sessions_refused": 0,
+   "sessions_refused_share": 0.0,
+   "sources": 125,
+   "sources_never_triggered": 125
+  }
+ ],
+ "tool_versions": {
+  "crowdsec": "v1.8.1",
+  "fail2ban": "1.1.1"
+ },
+ "vm": "oci-micro-b",
+ "window": [
+  1791158400.0,
+  1791244800.0
+ ]
+}

@@ -1,0 +1,8 @@
+[Unit]
+Description=benchwerk controller: copy events, stats and environment snapshots from both study VMs
+
+[Service]
+Type=oneshot
+ExecStart=-/usr/bin/python3 %h/new-server-ssh-exposure/bench/exposure.py pull oci-micro-a
+ExecStart=-/usr/bin/python3 %h/new-server-ssh-exposure/bench/exposure.py pull oci-micro-b
+ExecStart=/usr/bin/python3 %h/new-server-ssh-exposure/bench/exposure.py summary oci-micro-a oci-micro-b

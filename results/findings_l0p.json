@@ -1,0 +1,466 @@
+{
+ "measurement": "L0' drift check: unshaped baseline at the end of the study vs L0",
+ "runs": {
+  "L0": [
+   "2026-09-30_oci-micro-a_baseline",
+   "2026-09-30_oci-micro-b_baseline"
+  ],
+  "L0p": [
+   "2026-12-18_oci-micro-a_drift",
+   "2026-12-18_oci-micro-b_drift"
+  ]
+ },
+ "days": {
+  "L0": [
+   "2026-10-01",
+   "2026-10-02",
+   "2026-10-03",
+   "2026-10-04",
+   "2026-10-05",
+   "2026-10-06",
+   "2026-10-07"
+  ],
+  "L0p": [
+   "2026-12-19",
+   "2026-12-20",
+   "2026-12-21"
+  ],
+  "extra_not_compared": "2026-12-22"
+ },
+ "rule": "outside = the L0' median lies outside that VM's own L0 daily min-max",
+ "scope": "2 OCI VM.Standard.E2.1.Micro, eu-frankfurt-1, IPv4, OpenSSH 10.2 key-only on :22, PerSourcePenalties off, no ban tool",
+ "headline": {
+  "sessions_per_vm_day_median": {
+   "L0": 1079.0,
+   "L0p": 879.5
+  },
+  "sources_per_vm_day_median": {
+   "L0": 121.5,
+   "L0p": 240.0
+  },
+  "syn_22_per_vm_day_median": {
+   "L0": 1954.5,
+   "L0p": 1535.0
+  },
+  "attempts_per_vm_day_median": {
+   "L0": 926.0,
+   "L0p": 725.0
+  },
+  "sources_seen_in_L0_and_L0p": {
+   "oci-micro-a": {
+    "L0": 649,
+    "L0p": 328,
+    "both": 30
+   },
+   "oci-micro-b": {
+    "L0": 668,
+    "L0p": 946,
+    "both": 31
+   }
+  }
+ },
+ "per_vm": {
+  "oci-micro-a": {
+   "sessions": {
+    "L0": {
+     "median": 1007,
+     "min": 763,
+     "max": 1266,
+     "n": 7
+    },
+    "L0p": {
+     "median": 644,
+     "min": 591,
+     "max": 1042,
+     "n": 3
+    },
+    "ratio_of_medians": 0.64,
+    "outside_L0_range": true
+   },
+   "sources": {
+    "L0": {
+     "median": 120,
+     "min": 105,
+     "max": 130,
+     "n": 7
+    },
+    "L0p": {
+     "median": 125,
+     "min": 94,
+     "max": 138,
+     "n": 3
+    },
+    "ratio_of_medians": 1.042,
+    "outside_L0_range": false
+   },
+   "syn_22": {
+    "L0": {
+     "median": 1785,
+     "min": 1488,
+     "max": 2108,
+     "n": 7
+    },
+    "L0p": {
+     "median": 1231,
+     "min": 1158,
+     "max": 1585,
+     "n": 3
+    },
+    "ratio_of_medians": 0.69,
+    "outside_L0_range": true
+   },
+   "attempts": {
+    "L0": {
+     "median": 853,
+     "min": 592,
+     "max": 1101,
+     "n": 7
+    },
+    "L0p": {
+     "median": 518,
+     "min": 455,
+     "max": 887,
+     "n": 3
+    },
+    "ratio_of_medians": 0.607,
+    "outside_L0_range": true
+   }
+  },
+  "oci-micro-b": {
+   "sessions": {
+    "L0": {
+     "median": 1286,
+     "min": 934,
+     "max": 1700,
+     "n": 7
+    },
+    "L0p": {
+     "median": 1684,
+     "min": 717,
+     "max": 1935,
+     "n": 3
+    },
+    "ratio_of_medians": 1.309,
+    "outside_L0_range": false
+   },
+   "sources": {
+    "L0": {
+     "median": 122,
+     "min": 113,
+     "max": 136,
+     "n": 7
+    },
+    "L0p": {
+     "median": 345,
+     "min": 342,
+     "max": 377,
+     "n": 3
+    },
+    "ratio_of_medians": 2.828,
+    "outside_L0_range": true
+   },
+   "syn_22": {
+    "L0": {
+     "median": 2095,
+     "min": 1748,
+     "max": 2516,
+     "n": 7
+    },
+    "L0p": {
+     "median": 2480,
+     "min": 1485,
+     "max": 2821,
+     "n": 3
+    },
+    "ratio_of_medians": 1.184,
+    "outside_L0_range": false
+   },
+   "attempts": {
+    "L0": {
+     "median": 1139,
+     "min": 786,
+     "max": 1534,
+     "n": 7
+    },
+    "L0p": {
+     "median": 1518,
+     "min": 563,
+     "max": 1684,
+     "n": 3
+    },
+    "ratio_of_medians": 1.333,
+    "outside_L0_range": false
+   }
+  }
+ },
+ "pooled": {
+  "sessions": {
+   "L0": {
+    "median": 1079.0,
+    "min": 763,
+    "max": 1700,
+    "n": 14
+   },
+   "L0p": {
+    "median": 879.5,
+    "min": 591,
+    "max": 1935,
+    "n": 6
+   }
+  },
+  "sources": {
+   "L0": {
+    "median": 121.5,
+    "min": 105,
+    "max": 136,
+    "n": 14
+   },
+   "L0p": {
+    "median": 240.0,
+    "min": 94,
+    "max": 377,
+    "n": 6
+   }
+  },
+  "syn_22": {
+   "L0": {
+    "median": 1954.5,
+    "min": 1488,
+    "max": 2516,
+    "n": 14
+   },
+   "L0p": {
+    "median": 1535.0,
+    "min": 1158,
+    "max": 2821,
+    "n": 6
+   }
+  },
+  "attempts": {
+   "L0": {
+    "median": 926.0,
+    "min": 592,
+    "max": 1534,
+    "n": 14
+   },
+   "L0p": {
+    "median": 725.0,
+    "min": 455,
+    "max": 1684,
+    "n": 6
+   }
+  }
+ },
+ "same_day_b_vs_a_pct": {
+  "L0": {
+   "sessions": {
+    "median": 36.7,
+    "min": -8.9,
+    "max": 68.8,
+    "n": 7
+   },
+   "sources": {
+    "median": 4.2,
+    "min": -6.2,
+    "max": 29.5,
+    "n": 7
+   },
+   "syn_22": {
+    "median": 20.7,
+    "min": -2.1,
+    "max": 42.9,
+    "n": 7
+   },
+   "attempts": {
+    "median": 40.7,
+    "min": -9.1,
+    "max": 79.8,
+    "n": 7
+   }
+  },
+  "L0p": {
+   "sessions": {
+    "median": 161.5,
+    "min": -31.2,
+    "max": 227.4,
+    "n": 3
+   },
+   "sources": {
+    "median": 176.0,
+    "min": 173.2,
+    "max": 263.8,
+    "n": 3
+   },
+   "syn_22": {
+    "median": 101.5,
+    "min": -6.3,
+    "max": 143.6,
+    "n": 3
+   },
+   "attempts": {
+    "median": 193.1,
+    "min": -36.5,
+    "max": 270.1,
+    "n": 3
+   }
+  }
+ },
+ "recorder_minutes_per_day": {
+  "oci-micro-a 2026-10-01": 1440,
+  "oci-micro-a 2026-10-02": 1440,
+  "oci-micro-a 2026-10-03": 1440,
+  "oci-micro-a 2026-10-04": 1440,
+  "oci-micro-a 2026-10-05": 1440,
+  "oci-micro-a 2026-10-06": 1440,
+  "oci-micro-a 2026-10-07": 1440,
+  "oci-micro-b 2026-10-01": 1440,
+  "oci-micro-b 2026-10-02": 1440,
+  "oci-micro-b 2026-10-03": 1440,
+  "oci-micro-b 2026-10-04": 1440,
+  "oci-micro-b 2026-10-05": 1440,
+  "oci-micro-b 2026-10-06": 1440,
+  "oci-micro-b 2026-10-07": 1440,
+  "oci-micro-a 2026-12-19": 1440,
+  "oci-micro-a 2026-12-20": 1440,
+  "oci-micro-a 2026-12-21": 1440,
+  "oci-micro-a 2026-12-22": 1440,
+  "oci-micro-b 2026-12-19": 1440,
+  "oci-micro-b 2026-12-20": 1440,
+  "oci-micro-b 2026-12-21": 1440,
+  "oci-micro-b 2026-12-22": 1440
+ },
+ "per_vm_day": {
+  "L0 oci-micro-a 2026-10-01": {
+   "sessions": 916,
+   "sources": 121,
+   "syn_22": 1700,
+   "attempts": 774
+  },
+  "L0 oci-micro-a 2026-10-02": {
+   "sessions": 763,
+   "sources": 117,
+   "syn_22": 1488,
+   "attempts": 592
+  },
+  "L0 oci-micro-a 2026-10-03": {
+   "sessions": 1007,
+   "sources": 105,
+   "syn_22": 1761,
+   "attempts": 853
+  },
+  "L0 oci-micro-a 2026-10-04": {
+   "sessions": 928,
+   "sources": 106,
+   "syn_22": 2108,
+   "attempts": 796
+  },
+  "L0 oci-micro-a 2026-10-05": {
+   "sessions": 1025,
+   "sources": 120,
+   "syn_22": 1785,
+   "attempts": 865
+  },
+  "L0 oci-micro-a 2026-10-06": {
+   "sessions": 1266,
+   "sources": 130,
+   "syn_22": 2018,
+   "attempts": 1101
+  },
+  "L0 oci-micro-a 2026-10-07": {
+   "sessions": 1133,
+   "sources": 126,
+   "syn_22": 1891,
+   "attempts": 987
+  },
+  "L0 oci-micro-b 2026-10-01": {
+   "sessions": 1286,
+   "sources": 115,
+   "syn_22": 2095,
+   "attempts": 1066
+  },
+  "L0 oci-micro-b 2026-10-02": {
+   "sessions": 1005,
+   "sources": 122,
+   "syn_22": 1796,
+   "attempts": 838
+  },
+  "L0 oci-micro-b 2026-10-03": {
+   "sessions": 1700,
+   "sources": 136,
+   "syn_22": 2516,
+   "attempts": 1534
+  },
+  "L0 oci-micro-b 2026-10-04": {
+   "sessions": 1280,
+   "sources": 113,
+   "syn_22": 2080,
+   "attempts": 1139
+  },
+  "L0 oci-micro-b 2026-10-05": {
+   "sessions": 934,
+   "sources": 125,
+   "syn_22": 1748,
+   "attempts": 786
+  },
+  "L0 oci-micro-b 2026-10-06": {
+   "sessions": 1375,
+   "sources": 122,
+   "syn_22": 2174,
+   "attempts": 1181
+  },
+  "L0 oci-micro-b 2026-10-07": {
+   "sessions": 1549,
+   "sources": 128,
+   "syn_22": 2324,
+   "attempts": 1389
+  },
+  "L0p oci-micro-a 2026-12-19": {
+   "sessions": 1042,
+   "sources": 94,
+   "syn_22": 1585,
+   "attempts": 887
+  },
+  "L0p oci-micro-a 2026-12-20": {
+   "sessions": 644,
+   "sources": 125,
+   "syn_22": 1231,
+   "attempts": 518
+  },
+  "L0p oci-micro-a 2026-12-21": {
+   "sessions": 591,
+   "sources": 138,
+   "syn_22": 1158,
+   "attempts": 455
+  },
+  "L0p oci-micro-a 2026-12-22": {
+   "sessions": 751,
+   "sources": 129,
+   "syn_22": 1335,
+   "attempts": 595
+  },
+  "L0p oci-micro-b 2026-12-19": {
+   "sessions": 717,
+   "sources": 342,
+   "syn_22": 1485,
+   "attempts": 563
+  },
+  "L0p oci-micro-b 2026-12-20": {
+   "sessions": 1684,
+   "sources": 345,
+   "syn_22": 2480,
+   "attempts": 1518
+  },
+  "L0p oci-micro-b 2026-12-21": {
+   "sessions": 1935,
+   "sources": 377,
+   "syn_22": 2821,
+   "attempts": 1684
+  },
+  "L0p oci-micro-b 2026-12-22": {
+   "sessions": 1275,
+   "sources": 376,
+   "syn_22": 2038,
+   "attempts": 987
+  }
+ }
+}

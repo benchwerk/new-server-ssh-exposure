@@ -1,0 +1,97 @@
+{
+ "fail2ban": "1.1.1",
+ "window": [
+  1791244800.0,
+  1791331200.0
+ ],
+ "lines": {
+  "synth": 3362,
+  "raw": 3373
+ },
+ "normal/defaults": {
+  "synth": {
+   "lines_fed": 2628,
+   "lines_blocked": 734,
+   "sessions": 1375,
+   "sessions_refused": 417,
+   "bans": 14
+  },
+  "raw": {
+   "lines_fed": 2637,
+   "lines_blocked": 736,
+   "sessions": 1375,
+   "sessions_refused": 417,
+   "bans": 14
+  },
+  "banned_sources": {
+   "both": 5,
+   "only_synth": 0,
+   "only_raw": 0
+  },
+  "refused_sessions": {
+   "both": 417,
+   "only_synth": 0,
+   "only_raw": 0
+  }
+ },
+ "aggressive/defaults": {
+  "synth": {
+   "lines_fed": 2192,
+   "lines_blocked": 1170,
+   "sessions": 1375,
+   "sessions_refused": 748,
+   "bans": 160
+  },
+  "raw": {
+   "lines_fed": 2201,
+   "lines_blocked": 1172,
+   "sessions": 1375,
+   "sessions_refused": 748,
+   "bans": 160
+  },
+  "banned_sources": {
+   "both": 13,
+   "only_synth": 0,
+   "only_raw": 0
+  },
+  "refused_sessions": {
+   "both": 748,
+   "only_synth": 0,
+   "only_raw": 0
+  }
+ },
+ "crowdsec/defaults": {
+  "synth": {
+   "iterations": 6,
+   "sessions": 1375,
+   "sessions_refused": 610,
+   "lines_blocked": 954,
+   "scenarios": {
+    "crowdsecurity/ssh-bf": 3,
+    "crowdsecurity/ssh-slow-bf": 2
+   },
+   "bans": 5
+  },
+  "raw": {
+   "iterations": 6,
+   "sessions": 1375,
+   "sessions_refused": 610,
+   "lines_blocked": 956,
+   "scenarios": {
+    "crowdsecurity/ssh-bf": 3,
+    "crowdsecurity/ssh-slow-bf": 2
+   },
+   "bans": 5
+  },
+  "banned_sources": {
+   "both": 5,
+   "only_synth": 0,
+   "only_raw": 0
+  },
+  "refused_sessions": {
+   "both": 610,
+   "only_synth": 0,
+   "only_raw": 0
+  }
+ }
+}

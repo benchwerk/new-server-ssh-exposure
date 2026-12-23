@@ -1,0 +1,42 @@
+{
+ "run": "2026-10-08_oci-micro-a_penalties",
+ "vm": "oci-micro-a",
+ "round": "L1",
+ "experiment": "penalties",
+ "window_utc": [
+  "2026-10-08T15:14:53.569709+00:00",
+  "2026-10-18T17:03:29.575482+00:00"
+ ],
+ "events": 210752,
+ "stats_minutes": 14510,
+ "env_snapshots": [
+  "2026-10-08T151044Z_L0_baseline.json",
+  "2026-10-08T151505Z_L1_penalties-default.json",
+  "2026-10-08T151548Z_L1_penalties-default.json",
+  "2026-10-08T160558Z_L1_penalties-default.json",
+  "2026-10-13T193919Z_L1_penalties-default.json",
+  "2026-10-13T194010Z_L1_baseline.json",
+  "2026-10-13T194055Z_L1_baseline.json",
+  "2026-10-15T194824Z_L1_baseline.json"
+ ],
+ "recorder_versions": [
+  "0.2.4"
+ ],
+ "harness": "bench/",
+ "cut_at_utc": "2026-10-18T17:05:12+00:00",
+ "sha256": {
+  "env/2026-10-08T151044Z_L0_baseline.json": "4d0c300d44545ef420445c96609e29220f92bd1c659b7ee4dcb67cfdec93b0b1",
+  "env/2026-10-08T151505Z_L1_penalties-default.json": "b307d7c803d41f0c76fc675c1e0b673e3523e1c7e453558f8270016f38ec39ba",
+  "env/2026-10-08T151548Z_L1_penalties-default.json": "3e2efb7af5b38b2576ea7a9c0026a78dca180cf02495c6cece9c0e925f5bab6b",
+  "env/2026-10-08T160558Z_L1_penalties-default.json": "920ac186333ca9d32911a91b4b4f0b470958584deb15cbd4d436598c06b6eac5",
+  "env/2026-10-13T193919Z_L1_penalties-default.json": "39ae311a09e4b658c3b6ebb2fee438b0457e169b211985a60e8fad8e76d67b69",
+  "env/2026-10-13T194010Z_L1_baseline.json": "6db09665a798cffa9fb53c9fb2419cfefc6f6af309572a1bb17f94fd0fc41ec5",
+  "env/2026-10-13T194055Z_L1_baseline.json": "2290049ebbb631a59eeddfce292978a9d2e2bdc66c5d04935fa049a6cf5a19d4",
+  "env/2026-10-15T194824Z_L1_baseline.json": "7569a5ae1f3f11a7335fbc9e93f252ef5eb5d8c9894da2938d0f834c4680723f",
+  "events.jsonl": "d8af99a37c908df884db428660c25f46ebcb4559041dd4d4bd5e4082a5a6535a",
+  "stats.jsonl": "ecbb1c148740574845882aa40ebc2a89c54cd58d2a660af751a736dbb289c149"
+ },
+ "redacted": {
+  "events.jsonl": "7 x the VM's own public IP in scanner greetings -> <vm-ip>; sha256 is of the redacted file"
+ }
+}

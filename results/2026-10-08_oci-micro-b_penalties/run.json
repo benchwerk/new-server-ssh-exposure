@@ -1,0 +1,42 @@
+{
+ "run": "2026-10-08_oci-micro-b_penalties",
+ "vm": "oci-micro-b",
+ "round": "L1",
+ "experiment": "penalties",
+ "window_utc": [
+  "2026-10-08T15:15:23.998271+00:00",
+  "2026-10-18T17:03:33.866960+00:00"
+ ],
+ "events": 215812,
+ "stats_minutes": 14511,
+ "env_snapshots": [
+  "2026-10-08T151056Z_L0_baseline.json",
+  "2026-10-08T151536Z_L1_baseline.json",
+  "2026-10-08T151559Z_L1_baseline.json",
+  "2026-10-08T160615Z_L1_baseline.json",
+  "2026-10-13T193935Z_L1_baseline.json",
+  "2026-10-13T194035Z_L1_penalties-default.json",
+  "2026-10-13T194107Z_L1_penalties-default.json",
+  "2026-10-15T194838Z_L1_penalties-default.json"
+ ],
+ "recorder_versions": [
+  "0.2.4"
+ ],
+ "harness": "bench/",
+ "cut_at_utc": "2026-10-18T17:05:17+00:00",
+ "sha256": {
+  "env/2026-10-08T151056Z_L0_baseline.json": "9e310d9330852b7f4216abe6dd596a31e5aee8928b120de3ade3b793b0019b95",
+  "env/2026-10-08T151536Z_L1_baseline.json": "9783a9796f23846f7682b862065d925dad6af16663f19da79c698aab5f4f0f8a",
+  "env/2026-10-08T151559Z_L1_baseline.json": "8f69c5388a8bf545c879a8b16cfda05b0a4a62e79f327e89b77b6f6f584cf1e0",
+  "env/2026-10-08T160615Z_L1_baseline.json": "bdef2e6fbdb4f9d0fc1387324e48e760b07bdcab548306e979294896e4d90468",
+  "env/2026-10-13T193935Z_L1_baseline.json": "7a47a204ecf32732aba3478ef94ba4f0447c3b5b80a782d88328d0987374830c",
+  "env/2026-10-13T194035Z_L1_penalties-default.json": "a27f0c694061fa566143c16e721ca695c69a39e7d311014a0560b80ad66b2a61",
+  "env/2026-10-13T194107Z_L1_penalties-default.json": "8ea7e7ed7f8e008efd43ff10d020ce4bdd78129a99fa4a09f23eebf04b0fe26f",
+  "env/2026-10-15T194838Z_L1_penalties-default.json": "730abf15864412df7f65eacf620e03d823926956327a345d0b12f2930f4a24b6",
+  "events.jsonl": "6879d2d14bcbd4eb056afb8b46e7e130ad38094f67f03c8909bc2e1840c2e43e",
+  "stats.jsonl": "ee8fe109b9984303681fc64c07d946c4c0b1c574d47ee280f02d24bfb232f644"
+ },
+ "redacted": {
+  "events.jsonl": "8 x the VM's own public IP in scanner greetings -> <vm-ip>; sha256 is of the redacted file"
+ }
+}

@@ -1,0 +1,10 @@
+[Unit]
+Description=benchwerk controller: key login to each study VM every minute (health, recorder state)
+
+[Service]
+ExecStart=/usr/bin/python3 %h/new-server-ssh-exposure/bench/exposure.py probe oci-micro-a oci-micro-b
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=default.target

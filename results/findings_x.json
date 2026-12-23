@@ -1,0 +1,156 @@
+{
+  "round": "X",
+  "vm": "oci-micro-b",
+  "date": "2026-12-23",
+  "method": "B: plain relaunch in the console; the laptop pushes the setup script as soon as SSH answers",
+  "rebuilds_tried": 6,
+  "rebuilds_valid": 5,
+  "rebuilds_failed": 1,
+  "total_s": {
+    "median": 347.0,
+    "min": 304.3,
+    "max": 408.6,
+    "n": 5
+  },
+  "machine_s": {
+    "median": 228.9,
+    "min": 223.4,
+    "max": 235.5,
+    "n": 5
+  },
+  "parts_s": {
+    "delete": {
+      "median": 66.0,
+      "min": 60.6,
+      "max": 69.3,
+      "n": 5
+    },
+    "form": {
+      "median": 123.6,
+      "min": 74.4,
+      "max": 178.2,
+      "n": 5
+    },
+    "boot": {
+      "median": 38.9,
+      "min": 31.3,
+      "max": 43.5,
+      "n": 5
+    },
+    "ssh": {
+      "median": 81.4,
+      "min": 79.8,
+      "max": 84.5,
+      "n": 5
+    },
+    "harden": {
+      "median": 27.0,
+      "min": 26.3,
+      "max": 27.7,
+      "n": 5
+    },
+    "check": {
+      "median": 16.5,
+      "min": 16.3,
+      "max": 18.8,
+      "n": 5
+    }
+  },
+  "prediction": {
+    "range_min": [
+      3,
+      10
+    ],
+    "miss_above_min": 20,
+    "median_min": 5.78,
+    "met": true,
+    "falsified": false
+  },
+  "rebuilds": [
+    {
+      "k": 2,
+      "total_s": 358.3,
+      "machine_s": 228.8,
+      "parts_s": {
+        "delete": 66.0,
+        "form": 129.5,
+        "boot": 38.9,
+        "ssh": 81.0,
+        "harden": 26.4,
+        "check": 16.5
+      },
+      "vm_minus_laptop_s": 62.85,
+      "note": "console form glitch (security-group switch disabled until the network was reselected); form time includes the repair"
+    },
+    {
+      "k": 3,
+      "total_s": 309.9,
+      "machine_s": 235.5,
+      "parts_s": {
+        "delete": 64.9,
+        "form": 74.4,
+        "boot": 43.5,
+        "ssh": 81.4,
+        "harden": 27.0,
+        "check": 18.8
+      },
+      "vm_minus_laptop_s": 62.86
+    },
+    {
+      "k": 4,
+      "total_s": 304.3,
+      "machine_s": 228.9,
+      "parts_s": {
+        "delete": 66.0,
+        "form": 75.4,
+        "boot": 40.5,
+        "ssh": 79.8,
+        "harden": 26.3,
+        "check": 16.3
+      },
+      "vm_minus_laptop_s": 62.94
+    },
+    {
+      "k": 5,
+      "total_s": 347.0,
+      "machine_s": 223.4,
+      "parts_s": {
+        "delete": 60.6,
+        "form": 123.6,
+        "boot": 34.9,
+        "ssh": 83.8,
+        "harden": 27.6,
+        "check": 16.4
+      },
+      "vm_minus_laptop_s": 62.87,
+      "note": "same console form glitch as k=2; form time includes the repair"
+    },
+    {
+      "k": 6,
+      "total_s": 408.6,
+      "machine_s": 230.3,
+      "parts_s": {
+        "delete": 69.3,
+        "form": 178.2,
+        "boot": 31.3,
+        "ssh": 84.5,
+        "harden": 27.7,
+        "check": 17.5
+      },
+      "vm_minus_laptop_s": 62.91,
+      "note": "operator error: the image choice did not register and the clicks ran one step ahead; form cancelled before anything was created and filled in again, form time includes both"
+    }
+  ],
+  "failed": [
+    {
+      "k": 1,
+      "reason": "setup script bug (string literal broken by an unescaped newline in x_userdata.py); log lines in editorial_log",
+      "reached_s": {
+        "t1_terminated": 74,
+        "t2_create": 147,
+        "t3_running": 171,
+        "t_ssh": 246
+      }
+    }
+  ]
+}

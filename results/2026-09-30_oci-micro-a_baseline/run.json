@@ -1,0 +1,39 @@
+{
+ "run": "2026-09-30_oci-micro-a_baseline",
+ "vm": "oci-micro-a",
+ "round": "L0",
+ "experiment": "baseline",
+ "window_utc": [
+  "2026-09-30T11:34:52.166724+00:00",
+  "2026-10-08T15:14:52.966740+00:00"
+ ],
+ "events": 156892,
+ "stats_minutes": 11739,
+ "env_snapshots": [
+  "2026-09-29T173047Z_setup_baseline.json",
+  "2026-09-30T113924Z_L0_baseline.json",
+  "2026-09-30T152547Z_L0_baseline.json",
+  "2026-09-30T153542Z_L0_baseline.json",
+  "2026-10-08T151044Z_L0_baseline.json"
+ ],
+ "recorder_versions": [
+  "0.2.0",
+  "0.2.2",
+  "0.2.3",
+  "0.2.4"
+ ],
+ "harness": "bench/",
+ "cut_at_utc": "2026-10-08T18:38:06+00:00",
+ "sha256": {
+  "env/2026-09-29T173047Z_setup_baseline.json": "6057ccf34a21bd729ac529a76b5b3813087a3b307fa43ef56cc99fa11c715dbd",
+  "env/2026-09-30T113924Z_L0_baseline.json": "dc24d9cf6b917c2366cf5b90a0b5e6031f8cc6cba5a3fe2536a94239b3b7f538",
+  "env/2026-09-30T152547Z_L0_baseline.json": "280c41dffa98ffb5d4f376e55cba3d853f745196530cff16d84e3e30f8935107",
+  "env/2026-09-30T153542Z_L0_baseline.json": "477770b61431e9c41bbbf5f300527c2f4fbcb8370701eb83ae7e0bbccc3dd2d1",
+  "env/2026-10-08T151044Z_L0_baseline.json": "4d0c300d44545ef420445c96609e29220f92bd1c659b7ee4dcb67cfdec93b0b1",
+  "events.jsonl": "691278b764416eb8ca2722dc501e61f3606d45420e88762d7e99983e6f4f1655",
+  "stats.jsonl": "2ab92f6228a217a3aa834ba688d557272d9609054d0b0d8c5cfb08a965e84d22"
+ },
+ "redacted": {
+  "events.jsonl": "12 x the VM's own public IP in scanner greetings -> <vm-ip>; sha256 is of the redacted file"
+ }
+}

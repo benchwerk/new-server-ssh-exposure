@@ -1,0 +1,42 @@
+{
+ "run": "2026-11-01_oci-micro-a_port-change",
+ "vm": "oci-micro-a",
+ "round": "L3",
+ "experiment": "port-change",
+ "window_utc": [
+  "2026-11-01T10:35:58.951602+00:00",
+  "2026-11-11T15:54:38.894935+00:00"
+ ],
+ "events": 190349,
+ "stats_minutes": 14720,
+ "env_snapshots": [
+  "2026-11-01T103439Z_L2_crowdsec.json",
+  "2026-11-01T103615Z_L3_highport.json",
+  "2026-11-01T103636Z_L3_highport.json",
+  "2026-11-01T103709Z_L3_highport.json",
+  "2026-11-01T104753Z_L3_highport.json",
+  "2026-11-06T053618Z_L3_highport.json",
+  "2026-11-06T053755Z_L3_port22.json",
+  "2026-11-06T053806Z_L3_port22.json"
+ ],
+ "recorder_versions": [
+  "0.2.8"
+ ],
+ "harness": "bench/",
+ "cut_at_utc": "2026-11-11T15:55:09+00:00",
+ "sha256": {
+  "env/2026-11-01T103439Z_L2_crowdsec.json": "b01feba1dde255d33deb26276a0b477b8b81e834530aa03f28da904806e46ad1",
+  "env/2026-11-01T103615Z_L3_highport.json": "0bd5e2e059311cada649fd73e78c7ddf020f5dbda1f44ebc0a06a4339d145a3a",
+  "env/2026-11-01T103636Z_L3_highport.json": "a6e1aac4008231765a82b890ea5b878568106c8423a5f16cdbd4ffd4bd4030f4",
+  "env/2026-11-01T103709Z_L3_highport.json": "a1ef57efcc99d9a6744eb55db7c39d22ae57a7b63018071e2156db764fd4e028",
+  "env/2026-11-01T104753Z_L3_highport.json": "1a4c2fb46d7591570f8563342af095adfe98b28fbd89d4533d921de079d89e5a",
+  "env/2026-11-06T053618Z_L3_highport.json": "7f47b0cbff92aabb0c4476bfceb6f74bd104cdf93d9e1ef0d49aff6a81b6ce12",
+  "env/2026-11-06T053755Z_L3_port22.json": "0a4c5d7c04836d4c02645eed920067ecbdd4bb034e2de9fcbba474bcc356d7a3",
+  "env/2026-11-06T053806Z_L3_port22.json": "1ea052aecb2250831460afc9bdb3117d0eaeb8fe4ea77e3e4c0167f62f9d4d62",
+  "events.jsonl": "b624b6f9a9d8fb216449a7a1d7ad7855fd78c42e9f4a65dc93905ba3e57f34b7",
+  "stats.jsonl": "48490bc598719433921426cef2977820971b0c6e5a72d3407004810f1844bbd7"
+ },
+ "redacted": {
+  "events.jsonl": "1 x the VM's own public IP in scanner greetings -> <vm-ip>; sha256 is of the redacted file"
+ }
+}

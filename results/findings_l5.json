@@ -1,0 +1,589 @@
+{
+ "measurement": "L5 OpenSSH 10.2 default algorithms vs modern-only KEX/ciphers/MACs/host keys, live crossover",
+ "runs": [
+  "2026-11-29_oci-micro-a_algorithms",
+  "2026-11-29_oci-micro-b_algorithms"
+ ],
+ "phases": {
+  "1": "2026-11-30..12-03: modern on oci-micro-a, port22 (defaults) on oci-micro-b",
+  "2": "2026-12-06..09: swapped",
+  "excluded": "2026-12-05 (changeover)",
+  "sensitivity": "2026-12-04 (extra phase-1 day, swap ran a day late), in extra_days only"
+ },
+ "modern_set": {
+  "KexAlgorithms": "mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org",
+  "Ciphers": "chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com",
+  "MACs": "hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com",
+  "HostKeyAlgorithms": "ssh-ed25519"
+ },
+ "scope": "2 OCI VM.Standard.E2.1.Micro (1 GB), eu-frankfurt-1, IPv4, OpenSSH 10.2 key-only on :22 open to all, PerSourcePenalties off, no ban tool",
+ "headline": {
+  "kex_fail_share_modern_median_day": 0.0169,
+  "kex_fail_share_port22_median_day": 0.0078,
+  "kex_fail_share_modern_pooled": 0.03457,
+  "kex_fail_share_port22_pooled": 0.00695,
+  "kex_fail_source_share_modern_pooled": 0.09767,
+  "kex_fail_source_share_port22_pooled": 0.0641,
+  "kex_fail_share_modern_minus_port22_median_pair": 0.0107,
+  "attempts_share_modern_median_day": 0.8204,
+  "attempts_share_port22_median_day": 0.8926,
+  "sessions_per_day_modern_median": 911.5,
+  "sessions_per_day_port22_median": 1426.5
+ },
+ "prediction": {
+  "kex_fail_share_modern": {
+   "predicted": "5-25% of sessions fail key exchange with modern-only algorithms",
+   "falsified_if": "above 50% or under 1%",
+   "measured": {
+    "median_day": 0.0169,
+    "pooled": 0.03457,
+    "per_day": {
+     "median": 0.0169,
+     "min": 0.0044,
+     "max": 0.1414,
+     "n": 8
+    }
+   },
+   "within_prediction": false,
+   "falsified": false
+  }
+ },
+ "per_arm": {
+  "modern": {
+   "sessions": {
+    "median": 911.5,
+    "min": 587,
+    "max": 1369,
+    "n": 8
+   },
+   "kex_fail": {
+    "median": 17.5,
+    "min": 6,
+    "max": 91,
+    "n": 8
+   },
+   "kex_fail_share": {
+    "median": 0.0169,
+    "min": 0.0044,
+    "max": 0.1414,
+    "n": 8
+   },
+   "attempts": {
+    "median": 714.5,
+    "min": 353,
+    "max": 1212,
+    "n": 8
+   },
+   "attempts_share": {
+    "median": 0.8204,
+    "min": 0.6014,
+    "max": 0.8853,
+    "n": 8
+   },
+   "syn": {
+    "median": 1675.0,
+    "min": 1352,
+    "max": 1990,
+    "n": 8
+   },
+   "sources": {
+    "median": 104.5,
+    "min": 97,
+    "max": 118,
+    "n": 8
+   },
+   "fatal_mac": {
+    "median": 0.0,
+    "min": 0,
+    "max": 1,
+    "n": 8
+   }
+  },
+  "port22": {
+   "sessions": {
+    "median": 1426.5,
+    "min": 907,
+    "max": 2381,
+    "n": 8
+   },
+   "kex_fail": {
+    "median": 11.0,
+    "min": 6,
+    "max": 13,
+    "n": 8
+   },
+   "kex_fail_share": {
+    "median": 0.0078,
+    "min": 0.0037,
+    "max": 0.0112,
+    "n": 8
+   },
+   "attempts": {
+    "median": 1276.5,
+    "min": 734,
+    "max": 2233,
+    "n": 8
+   },
+   "attempts_share": {
+    "median": 0.8926,
+    "min": 0.8093,
+    "max": 0.9378,
+    "n": 8
+   },
+   "syn": {
+    "median": 2157.0,
+    "min": 1759,
+    "max": 2973,
+    "n": 8
+   },
+   "sources": {
+    "median": 114.5,
+    "min": 99,
+    "max": 313,
+    "n": 8
+   },
+   "fatal_mac": {
+    "median": 0.0,
+    "min": 0,
+    "max": 7,
+    "n": 8
+   }
+  }
+ },
+ "pooled": {
+  "modern": {
+   "sources": 686,
+   "kex_fail_sources": 67,
+   "kex_fail_source_share": 0.09767,
+   "kex_fail_top_source_day_max": 64,
+   "sessions": 7319,
+   "kex_fail": 253,
+   "kex_fail_share": 0.03457,
+   "attempts": 5841,
+   "attempts_share": 0.79806,
+   "kex_fail_what": {
+    "cipher": 21,
+    "host key type": 11,
+    "key exchange method": 221
+   }
+  },
+  "port22": {
+   "sources": 936,
+   "kex_fail_sources": 60,
+   "kex_fail_source_share": 0.0641,
+   "kex_fail_top_source_day_max": 7,
+   "sessions": 11647,
+   "kex_fail": 81,
+   "kex_fail_share": 0.00695,
+   "attempts": 10377,
+   "attempts_share": 0.89096,
+   "kex_fail_what": {
+    "host key type": 5,
+    "key exchange method": 76
+   }
+  }
+ },
+ "same_day_modern_vs_port22": {
+  "kex_fail_share": {
+   "per_day_modern_vs_port22": {
+    "2026-11-30": -0.00014,
+    "2026-12-01": 0.01731,
+    "2026-12-02": 0.00231,
+    "2026-12-03": -0.00638,
+    "2026-12-06": 0.10702,
+    "2026-12-07": 0.01298,
+    "2026-12-08": 0.1343,
+    "2026-12-09": 0.00841
+   },
+   "kind": "modern minus port22 (share points)",
+   "summary": {
+    "median": 0.0107,
+    "min": -0.0064,
+    "max": 0.1343,
+    "n": 8
+   }
+  },
+  "attempts_share": {
+   "per_day_modern_vs_port22": {
+    "2026-11-30": -0.05962,
+    "2026-12-01": -0.08179,
+    "2026-12-02": -0.02515,
+    "2026-12-03": 0.03267,
+    "2026-12-06": -0.21253,
+    "2026-12-07": -0.09985,
+    "2026-12-08": -0.29456,
+    "2026-12-09": -0.06614
+   },
+   "kind": "modern minus port22 (share points)",
+   "summary": {
+    "median": -0.074,
+    "min": -0.2946,
+    "max": 0.0327,
+    "n": 8
+   }
+  },
+  "sessions": {
+   "per_day_modern_vs_port22": {
+    "2026-11-30": -0.2381,
+    "2026-12-01": -0.5287,
+    "2026-12-02": 0.0561,
+    "2026-12-03": 0.1333,
+    "2026-12-06": -0.4948,
+    "2026-12-07": -0.5489,
+    "2026-12-08": -0.6529,
+    "2026-12-09": -0.2198
+   },
+   "kind": "modern / port22 - 1",
+   "summary": {
+    "median": -0.3664,
+    "min": -0.6529,
+    "max": 0.1333,
+    "n": 8
+   }
+  },
+  "syn": {
+   "per_day_modern_vs_port22": {
+    "2026-11-30": -0.2314,
+    "2026-12-01": -0.4431,
+    "2026-12-02": -0.127,
+    "2026-12-03": -0.0488,
+    "2026-12-06": -0.2439,
+    "2026-12-07": -0.3616,
+    "2026-12-08": -0.3818,
+    "2026-12-09": -0.0471
+   },
+   "kind": "modern / port22 - 1",
+   "summary": {
+    "median": -0.2377,
+    "min": -0.4431,
+    "max": -0.0471,
+    "n": 8
+   }
+  }
+ },
+ "per_vm_day": {
+  "oci-micro-a 2026-11-30": {
+   "arm": "modern",
+   "sessions": 691,
+   "kex_fail": 6,
+   "kex_fail_share": 0.00868,
+   "kex_fail_what": {
+    "key exchange method": 6
+   },
+   "kex_fail_events_unkeyed": 0,
+   "attempts": 518,
+   "attempts_share": 0.74964,
+   "fatal_mac": 0,
+   "syn": 1352,
+   "sources": 112,
+   "kex_fail_sources": 6,
+   "kex_fail_top_source_sessions": 1
+  },
+  "oci-micro-b 2026-11-30": {
+   "arm": "port22",
+   "sessions": 907,
+   "kex_fail": 8,
+   "kex_fail_share": 0.00882,
+   "kex_fail_what": {
+    "key exchange method": 8
+   },
+   "kex_fail_events_unkeyed": 0,
+   "attempts": 734,
+   "attempts_share": 0.80926,
+   "fatal_mac": 0,
+   "syn": 1759,
+   "sources": 118,
+   "kex_fail_sources": 8,
+   "kex_fail_top_source_sessions": 1
+  },
+  "oci-micro-a 2026-12-01": {
+   "arm": "modern",
+   "sessions": 740,
+   "kex_fail": 18,
+   "kex_fail_share": 0.02432,
+   "kex_fail_what": {
+    "cipher": 1,
+    "host key type": 1,
+    "key exchange method": 16
+   },
+   "kex_fail_events_unkeyed": 0,
+   "attempts": 605,
+   "attempts_share": 0.81757,
+   "fatal_mac": 0,
+   "syn": 1385,
+   "sources": 97,
+   "kex_fail_sources": 12,
+   "kex_fail_top_source_sessions": 7
+  },
+  "oci-micro-b 2026-12-01": {
+   "arm": "port22",
+   "sessions": 1570,
+   "kex_fail": 11,
+   "kex_fail_share": 0.00701,
+   "kex_fail_what": {
+    "key exchange method": 11
+   },
+   "kex_fail_events_unkeyed": 0,
+   "attempts": 1412,
+   "attempts_share": 0.89936,
+   "fatal_mac": 0,
+   "syn": 2487,
+   "sources": 99,
+   "kex_fail_sources": 5,
+   "kex_fail_top_source_sessions": 7
+  },
+  "oci-micro-a 2026-12-02": {
+   "arm": "modern",
+   "sessions": 1035,
+   "kex_fail": 14,
+   "kex_fail_share": 0.01353,
+   "kex_fail_what": {
+    "host key type": 1,
+    "key exchange method": 13
+   },
+   "kex_fail_events_unkeyed": 0,
+   "attempts": 859,
+   "attempts_share": 0.82995,
+   "fatal_mac": 0,
+   "syn": 1670,
+   "sources": 99,
+   "kex_fail_sources": 8,
+   "kex_fail_top_source_sessions": 7
+  },
+  "oci-micro-b 2026-12-02": {
+   "arm": "port22",
+   "sessions": 980,
+   "kex_fail": 11,
+   "kex_fail_share": 0.01122,
+   "kex_fail_what": {
+    "key exchange method": 11
+   },
+   "kex_fail_events_unkeyed": 0,
+   "attempts": 838,
+   "attempts_share": 0.8551,
+   "fatal_mac": 2,
+   "syn": 1913,
+   "sources": 111,
+   "kex_fail_sources": 10,
+   "kex_fail_top_source_sessions": 2
+  },
+  "oci-micro-a 2026-12-03": {
+   "arm": "modern",
+   "sessions": 1369,
+   "kex_fail": 6,
+   "kex_fail_share": 0.00438,
+   "kex_fail_what": {
+    "host key type": 1,
+    "key exchange method": 5
+   },
+   "kex_fail_events_unkeyed": 0,
+   "attempts": 1212,
+   "attempts_share": 0.88532,
+   "fatal_mac": 0,
+   "syn": 1990,
+   "sources": 108,
+   "kex_fail_sources": 6,
+   "kex_fail_top_source_sessions": 1
+  },
+  "oci-micro-b 2026-12-03": {
+   "arm": "port22",
+   "sessions": 1208,
+   "kex_fail": 13,
+   "kex_fail_share": 0.01076,
+   "kex_fail_what": {
+    "key exchange method": 13
+   },
+   "kex_fail_events_unkeyed": 0,
+   "attempts": 1030,
+   "attempts_share": 0.85265,
+   "fatal_mac": 7,
+   "syn": 2092,
+   "sources": 120,
+   "kex_fail_sources": 7,
+   "kex_fail_top_source_sessions": 7
+  },
+  "oci-micro-a 2026-12-06": {
+   "arm": "port22",
+   "sessions": 1627,
+   "kex_fail": 6,
+   "kex_fail_share": 0.00369,
+   "kex_fail_what": {
+    "host key type": 2,
+    "key exchange method": 4
+   },
+   "kex_fail_events_unkeyed": 0,
+   "attempts": 1474,
+   "attempts_share": 0.90596,
+   "fatal_mac": 0,
+   "syn": 2222,
+   "sources": 99,
+   "kex_fail_sources": 5,
+   "kex_fail_top_source_sessions": 2
+  },
+  "oci-micro-b 2026-12-06": {
+   "arm": "modern",
+   "sessions": 822,
+   "kex_fail": 91,
+   "kex_fail_share": 0.11071,
+   "kex_fail_what": {
+    "cipher": 7,
+    "host key type": 2,
+    "key exchange method": 82
+   },
+   "kex_fail_events_unkeyed": 0,
+   "attempts": 570,
+   "attempts_share": 0.69343,
+   "fatal_mac": 0,
+   "syn": 1680,
+   "sources": 118,
+   "kex_fail_sources": 11,
+   "kex_fail_top_source_sessions": 64
+  },
+  "oci-micro-a 2026-12-07": {
+   "arm": "port22",
+   "sessions": 2381,
+   "kex_fail": 9,
+   "kex_fail_share": 0.00378,
+   "kex_fail_what": {
+    "host key type": 1,
+    "key exchange method": 8
+   },
+   "kex_fail_events_unkeyed": 0,
+   "attempts": 2233,
+   "attempts_share": 0.93784,
+   "fatal_mac": 0,
+   "syn": 2973,
+   "sources": 128,
+   "kex_fail_sources": 9,
+   "kex_fail_top_source_sessions": 1
+  },
+  "oci-micro-b 2026-12-07": {
+   "arm": "modern",
+   "sessions": 1074,
+   "kex_fail": 18,
+   "kex_fail_share": 0.01676,
+   "kex_fail_what": {
+    "cipher": 5,
+    "host key type": 3,
+    "key exchange method": 10
+   },
+   "kex_fail_events_unkeyed": 0,
+   "attempts": 900,
+   "attempts_share": 0.83799,
+   "fatal_mac": 0,
+   "syn": 1898,
+   "sources": 113,
+   "kex_fail_sources": 14,
+   "kex_fail_top_source_sessions": 4
+  },
+  "oci-micro-a 2026-12-08": {
+   "arm": "port22",
+   "sessions": 1691,
+   "kex_fail": 12,
+   "kex_fail_share": 0.0071,
+   "kex_fail_what": {
+    "host key type": 2,
+    "key exchange method": 10
+   },
+   "kex_fail_events_unkeyed": 0,
+   "attempts": 1515,
+   "attempts_share": 0.89592,
+   "fatal_mac": 1,
+   "syn": 2255,
+   "sources": 313,
+   "kex_fail_sources": 12,
+   "kex_fail_top_source_sessions": 1
+  },
+  "oci-micro-b 2026-12-08": {
+   "arm": "modern",
+   "sessions": 587,
+   "kex_fail": 83,
+   "kex_fail_share": 0.1414,
+   "kex_fail_what": {
+    "cipher": 5,
+    "host key type": 2,
+    "key exchange method": 76
+   },
+   "kex_fail_events_unkeyed": 0,
+   "attempts": 353,
+   "attempts_share": 0.60136,
+   "fatal_mac": 1,
+   "syn": 1394,
+   "sources": 101,
+   "kex_fail_sources": 10,
+   "kex_fail_top_source_sessions": 64
+  },
+  "oci-micro-a 2026-12-09": {
+   "arm": "port22",
+   "sessions": 1283,
+   "kex_fail": 11,
+   "kex_fail_share": 0.00857,
+   "kex_fail_what": {
+    "key exchange method": 11
+   },
+   "kex_fail_events_unkeyed": 0,
+   "attempts": 1141,
+   "attempts_share": 0.88932,
+   "fatal_mac": 0,
+   "syn": 1846,
+   "sources": 108,
+   "kex_fail_sources": 6,
+   "kex_fail_top_source_sessions": 6
+  },
+  "oci-micro-b 2026-12-09": {
+   "arm": "modern",
+   "sessions": 1001,
+   "kex_fail": 17,
+   "kex_fail_share": 0.01698,
+   "kex_fail_what": {
+    "cipher": 3,
+    "host key type": 1,
+    "key exchange method": 13
+   },
+   "kex_fail_events_unkeyed": 0,
+   "attempts": 824,
+   "attempts_share": 0.82318,
+   "fatal_mac": 0,
+   "syn": 1759,
+   "sources": 97,
+   "kex_fail_sources": 11,
+   "kex_fail_top_source_sessions": 6
+  }
+ },
+ "extra_days": {
+  "oci-micro-a 2026-12-04": {
+   "arm": "modern",
+   "sessions": 1547,
+   "kex_fail": 10,
+   "kex_fail_share": 0.00646,
+   "kex_fail_what": {
+    "key exchange method": 10
+   },
+   "kex_fail_events_unkeyed": 0,
+   "attempts": 1377,
+   "attempts_share": 0.89011,
+   "fatal_mac": 1,
+   "syn": 2132,
+   "sources": 100,
+   "kex_fail_sources": 5,
+   "kex_fail_top_source_sessions": 6
+  },
+  "oci-micro-b 2026-12-04": {
+   "arm": "port22",
+   "sessions": 1239,
+   "kex_fail": 13,
+   "kex_fail_share": 0.01049,
+   "kex_fail_what": {
+    "key exchange method": 13
+   },
+   "kex_fail_events_unkeyed": 0,
+   "attempts": 1069,
+   "attempts_share": 0.86279,
+   "fatal_mac": 6,
+   "syn": 2072,
+   "sources": 106,
+   "kex_fail_sources": 7,
+   "kex_fail_top_source_sessions": 7
+  }
+ }
+}

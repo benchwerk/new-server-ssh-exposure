@@ -1,0 +1,28 @@
+{
+ "vm": "oci-micro-b",
+ "phase": 1,
+ "tool": "crowdsec",
+ "window": [
+  "2026-10-22",
+  "2026-10-26"
+ ],
+ "lines_rebuilt": 18101,
+ "bans_live": 39,
+ "bans_replay": 35,
+ "bans_matched": 35,
+ "bans_only_live": 4,
+ "bans_only_replay": 0,
+ "sources_live": 33,
+ "sources_replay": 33,
+ "sources_both": 33,
+ "matched_abs_dt_s": {
+  "median": 1.4995770454406738,
+  "max": 3.748065948486328
+ },
+ "tolerance_s": 60,
+ "replay_scenarios": {
+  "crowdsecurity/ssh-slow-bf": 27,
+  "crowdsecurity/ssh-bf": 8
+ },
+ "replay_iterations": 36
+}

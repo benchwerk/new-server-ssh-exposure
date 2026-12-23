@@ -1,0 +1,38 @@
+{
+ "run": "2026-11-29_oci-micro-a_algorithms",
+ "vm": "oci-micro-a",
+ "round": "L5",
+ "experiment": "algorithms",
+ "window_utc": [
+  "2026-11-29T19:51:59.784600+00:00",
+  "2026-12-11T15:53:02.551350+00:00"
+ ],
+ "events": 238635,
+ "stats_minutes": 17043,
+ "env_snapshots": [
+  "2026-11-29T194935Z_L4_highport.json",
+  "2026-11-29T195216Z_L5_modern.json",
+  "2026-11-29T195356Z_L5_modern.json",
+  "2026-12-05T094032Z_L5_modern.json",
+  "2026-12-05T094326Z_L5_port22.json",
+  "2026-12-05T094337Z_L5_port22.json"
+ ],
+ "recorder_versions": [
+  "0.2.10"
+ ],
+ "harness": "bench/",
+ "cut_at_utc": "2026-12-11T15:52:47+00:00",
+ "sha256": {
+  "env/2026-11-29T194935Z_L4_highport.json": "9d01ff3f34f933a4ed3f007489ec4e391af1f8426bafa4f8aa0a583e1c44810f",
+  "env/2026-11-29T195216Z_L5_modern.json": "c1459f5053dedac665a4db8b25eaa1c905152e118bd8bfcf22ae13587920a20d",
+  "env/2026-11-29T195356Z_L5_modern.json": "83ee73214113e9da9f4da29aae945ce7b4d76275ab4d6d92b274deee91f98ad8",
+  "env/2026-12-05T094032Z_L5_modern.json": "615cb133ce1b2cf7f8efff54f48ca8b564f8abf3c5d31a6cb5647442fed47515",
+  "env/2026-12-05T094326Z_L5_port22.json": "c8f6e1de3c967c416d0bb9f8c75d6f2b0dc375058d0b77e95f3e219eace2b9dc",
+  "env/2026-12-05T094337Z_L5_port22.json": "6ce325b64c8b47d78b7d2c0a5b77b411e62ade8743ad0bd69ed1d2df78b5db96",
+  "events.jsonl": "977bbce9cbf2e9be30fba936a952a691739d177854fcf60e4738d69d3d2edc96",
+  "stats.jsonl": "f2b1392286f62ddd22347a21154d9ddc960c347e1659177a02cd00f546bd5e17"
+ },
+ "redacted": {
+  "events.jsonl": "11 x the VM's own public IP in scanner greetings -> <vm-ip>; sha256 is of the redacted file"
+ }
+}

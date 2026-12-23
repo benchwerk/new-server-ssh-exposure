@@ -1,0 +1,52 @@
+{"ev":"start","type":"-","rep":0,"t":1797537965.045420855}
+{"ev":"event","type":"user","rep":1,"t":1797537965.063014888}
+{"ev":"revert","type":"user","rep":1,"t":1797537995.661339526}
+{"ev":"event","type":"suid","rep":1,"t":1797538565.756867030}
+{"ev":"revert","type":"suid","rep":1,"t":1797538595.780896672}
+{"ev":"event","type":"sshd","rep":1,"t":1797539165.793594650}
+{"ev":"revert","type":"sshd","rep":1,"t":1797539195.835230984}
+{"ev":"event","type":"cron","rep":1,"t":1797539765.852139107}
+{"ev":"revert","type":"cron","rep":1,"t":1797539795.871497389}
+{"ev":"event","type":"canary","rep":1,"t":1797540365.884660604}
+{"ev":"event","type":"egress","rep":1,"t":1797540965.910798203}
+{"ev":"event","type":"user","rep":2,"t":1797541565.961496338}
+{"ev":"revert","type":"user","rep":2,"t":1797541596.453004718}
+{"ev":"event","type":"suid","rep":2,"t":1797542166.474501443}
+{"ev":"revert","type":"suid","rep":2,"t":1797542196.499812500}
+{"ev":"event","type":"sshd","rep":2,"t":1797542766.513837069}
+{"ev":"revert","type":"sshd","rep":2,"t":1797542796.557072588}
+{"ev":"event","type":"cron","rep":2,"t":1797543366.571133906}
+{"ev":"revert","type":"cron","rep":2,"t":1797543396.586417633}
+{"ev":"event","type":"canary","rep":2,"t":1797543966.599843722}
+{"ev":"event","type":"egress","rep":2,"t":1797544566.626803452}
+{"ev":"event","type":"user","rep":3,"t":1797545166.675843189}
+{"ev":"revert","type":"user","rep":3,"t":1797545197.152361390}
+{"ev":"event","type":"suid","rep":3,"t":1797545767.173436574}
+{"ev":"revert","type":"suid","rep":3,"t":1797545797.194216734}
+{"ev":"event","type":"sshd","rep":3,"t":1797546367.207877283}
+{"ev":"revert","type":"sshd","rep":3,"t":1797546397.246903884}
+{"ev":"event","type":"cron","rep":3,"t":1797546967.260324289}
+{"ev":"revert","type":"cron","rep":3,"t":1797546997.275939709}
+{"ev":"event","type":"canary","rep":3,"t":1797547567.289175602}
+{"ev":"event","type":"egress","rep":3,"t":1797548167.315379789}
+{"ev":"event","type":"user","rep":4,"t":1797548767.365742397}
+{"ev":"revert","type":"user","rep":4,"t":1797548797.885453386}
+{"ev":"event","type":"suid","rep":4,"t":1797549367.957010785}
+{"ev":"revert","type":"suid","rep":4,"t":1797549397.976900487}
+{"ev":"event","type":"sshd","rep":4,"t":1797549967.990133659}
+{"ev":"revert","type":"sshd","rep":4,"t":1797549998.028321723}
+{"ev":"event","type":"cron","rep":4,"t":1797550568.043608479}
+{"ev":"revert","type":"cron","rep":4,"t":1797550598.059235744}
+{"ev":"event","type":"canary","rep":4,"t":1797551168.073002275}
+{"ev":"event","type":"egress","rep":4,"t":1797551768.096629106}
+{"ev":"event","type":"user","rep":5,"t":1797552368.143310366}
+{"ev":"event","type":"suid","rep":5,"t":1797552968.363882932}
+{"ev":"event","type":"sshd","rep":5,"t":1797553568.382273893}
+{"ev":"event","type":"cron","rep":5,"t":1797554168.405966003}
+{"ev":"event","type":"canary","rep":5,"t":1797554768.420234505}
+{"ev":"event","type":"egress","rep":5,"t":1797555368.444922775}
+{"ev":"revert","type":"user","rep":5,"t":1797569442.967248494,"note":"manual: wait loop stuck on invalid aide.jsonl"}
+{"ev":"revert","type":"suid","rep":5,"t":1797569442.977925059,"note":"manual: wait loop stuck on invalid aide.jsonl"}
+{"ev":"revert","type":"sshd","rep":5,"t":1797569443.046193552,"note":"manual: wait loop stuck on invalid aide.jsonl"}
+{"ev":"revert","type":"cron","rep":5,"t":1797569443.056904012,"note":"manual: wait loop stuck on invalid aide.jsonl"}
+{"ev":"done","t":1797569443.070296854,"sshd_config_restored":true}

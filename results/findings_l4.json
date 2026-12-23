@@ -1,0 +1,565 @@
+{
+ "measurement": "L4 endlessh-go 2026.0730.0 tarpit on :22 vs closed :22, real sshd on high port 47613 in both arms, live crossover",
+ "runs": [
+  "2026-11-11_oci-micro-a_tarpit",
+  "2026-11-11_oci-micro-b_tarpit"
+ ],
+ "phases": {
+  "1": "2026-11-12..15: tarpit on oci-micro-a, highport on oci-micro-b",
+  "2": "2026-11-18..21: swapped",
+  "excluded": "2026-11-17 (changeover)",
+  "sensitivity": "2026-11-16 (extra phase-1 day, swap ran a day late), in extra_days only"
+ },
+ "scope": "2 OCI VM.Standard.E2.1.Micro (1 GB), eu-frankfurt-1, IPv4, key-only sshd, PerSourcePenalties off, no ban tool; endlessh-go upstream defaults (1 s interval, 32-byte lines); closed :22 answers ICMP host-prohibited (the image's iptables default)",
+ "headline": {
+  "real_sshd_sessions_total_tarpit_arm": 8,
+  "real_sshd_sessions_total_highport_arm": 7,
+  "tarpit_hold_s_median": 15.02,
+  "tarpit_hold_s_p90": 29.006,
+  "tarpit_connections": 6709,
+  "tarpit_share_held_under_60s": 0.9395,
+  "syn_22_tarpit_vs_highport_median": 0.5575,
+  "syn_22_per_day_tarpit_median": 1615.5,
+  "syn_22_per_day_highport_median": 973.0,
+  "endlessh_memory_mb_median": 11.375,
+  "endlessh_cpu_s_per_day_median": 14.1,
+  "first_syn_47613_in_l4": "2026-11-14T16:43:02+00:00"
+ },
+ "prediction": {
+  "real_sshd_sessions_tarpit_vs_highport": {
+   "predicted": "no difference beyond the A/A spread",
+   "falsified_if": "reduction outside the A/A spread",
+   "measured": {
+    "tarpit_arm_total": 8,
+    "highport_arm_total": 7,
+    "relative": 0.1429
+   },
+   "testable": false,
+   "within_prediction": null,
+   "falsified": null,
+   "note": "with sshd on the high port, a handful of sessions per VM-day reach it in either arm: too few to compare with the L0 A/A spread (~1000 sessions/day); reported, not judged"
+  },
+  "median_tarpit_hold_s": {
+   "predicted": "under 60 s",
+   "falsified_if": "median above 5 min",
+   "measured": {
+    "connections": 6709,
+    "median_s": 15.02,
+    "p90_s": 29.006,
+    "p99_s": 1018.467,
+    "max_s": 3958.871,
+    "share_under_60s": 0.9395,
+    "share_over_300s": 0.0371
+   },
+   "within_prediction": true,
+   "falsified": false
+  }
+ },
+ "per_arm": {
+  "tarpit": {
+   "sessions": {
+    "median": 0.5,
+    "min": 0,
+    "max": 4,
+    "n": 8
+   },
+   "sessions_47613": {
+    "median": 0.5,
+    "min": 0,
+    "max": 4,
+    "n": 8
+   },
+   "syn_22": {
+    "median": 1615.5,
+    "min": 1231,
+    "max": 2127,
+    "n": 8
+   },
+   "syn_sources_22": {
+    "median": 274.0,
+    "min": 221,
+    "max": 338,
+    "n": 8
+   },
+   "syn_47613": {
+    "median": 0.5,
+    "min": 0,
+    "max": 74,
+    "n": 8
+   },
+   "tarpit_closes": {
+    "median": 827.0,
+    "min": 325,
+    "max": 1484,
+    "n": 8
+   },
+   "tarpit_sources": {
+    "median": 191.0,
+    "min": 136,
+    "max": 267,
+    "n": 8
+   },
+   "tarpit_hold_s_median": {
+    "median": 15.004,
+    "min": 3.002,
+    "max": 17.004,
+    "n": 8
+   },
+   "tarpit_hold_s_p90": {
+    "median": 22.519,
+    "min": 20.006,
+    "max": 32.007,
+    "n": 8
+   },
+   "tarpit_hold_s_max": {
+    "median": 1291.807,
+    "min": 1028.478,
+    "max": 3958.871,
+    "n": 8
+   },
+   "tarpit_hold_s_total": {
+    "median": 45333.3,
+    "min": 21170.3,
+    "max": 60592.3,
+    "n": 8
+   },
+   "tarpit_bytes_total": {
+    "median": 730225.0,
+    "min": 340661,
+    "max": 979953,
+    "n": 8
+   },
+   "memory_mb_median": {
+    "median": 11.375,
+    "min": 7.88,
+    "max": 14.75,
+    "n": 8
+   },
+   "memory_mb_max": {
+    "median": 12.26,
+    "min": 8.43,
+    "max": 17.08,
+    "n": 8
+   },
+   "cpu_s": {
+    "median": 14.1,
+    "min": 6.83,
+    "max": 17.16,
+    "n": 8
+   }
+  },
+  "highport": {
+   "sessions": {
+    "median": 0.5,
+    "min": 0,
+    "max": 4,
+    "n": 8
+   },
+   "sessions_47613": {
+    "median": 0.5,
+    "min": 0,
+    "max": 4,
+    "n": 8
+   },
+   "syn_22": {
+    "median": 973.0,
+    "min": 777,
+    "max": 1237,
+    "n": 8
+   },
+   "syn_sources_22": {
+    "median": 203.5,
+    "min": 175,
+    "max": 248,
+    "n": 8
+   },
+   "syn_47613": {
+    "median": 0.5,
+    "min": 0,
+    "max": 5,
+    "n": 8
+   }
+  }
+ },
+ "tarpit_hold_all_connections": {
+  "connections": 6709,
+  "median_s": 15.02,
+  "p90_s": 29.006,
+  "p99_s": 1018.467,
+  "max_s": 3958.871,
+  "share_under_60s": 0.9395,
+  "share_over_300s": 0.0371
+ },
+ "same_day_tarpit_vs_highport": {
+  "sessions": {
+   "per_day_tarpit_vs_highport": {
+    "2026-11-12": null,
+    "2026-11-13": null,
+    "2026-11-14": 0.0,
+    "2026-11-15": null,
+    "2026-11-18": 0.0,
+    "2026-11-19": null,
+    "2026-11-20": 0.0,
+    "2026-11-21": 1.0
+   },
+   "summary": {
+    "median": 0.0,
+    "min": 0.0,
+    "max": 1.0,
+    "n": 4
+   }
+  },
+  "syn_22": {
+   "per_day_tarpit_vs_highport": {
+    "2026-11-12": 0.5366,
+    "2026-11-13": 1.2591,
+    "2026-11-14": 1.7375,
+    "2026-11-15": 0.5783,
+    "2026-11-18": -0.0049,
+    "2026-11-19": 0.5271,
+    "2026-11-20": 0.7221,
+    "2026-11-21": 0.4384
+   },
+   "summary": {
+    "median": 0.5575,
+    "min": -0.0049,
+    "max": 1.7375,
+    "n": 8
+   }
+  },
+  "syn_sources_22": {
+   "per_day_tarpit_vs_highport": {
+    "2026-11-12": 0.403,
+    "2026-11-13": 0.6329,
+    "2026-11-14": 0.7657,
+    "2026-11-15": 0.5728,
+    "2026-11-18": 0.0444,
+    "2026-11-19": 0.2694,
+    "2026-11-20": 0.3854,
+    "2026-11-21": 0.0574
+   },
+   "summary": {
+    "median": 0.3942,
+    "min": 0.0444,
+    "max": 0.7657,
+    "n": 8
+   }
+  }
+ },
+ "l0_aa_sessions_same_day_pct": {
+  "median": 36.7167,
+  "min": -8.878,
+  "max": 68.8183,
+  "n": 7
+ },
+ "per_vm_day": {
+  "oci-micro-a 2026-11-12": {
+   "arm": "tarpit",
+   "sessions": 0,
+   "sessions_47613": 0,
+   "syn_22": 1489,
+   "syn_sources_22": 282,
+   "syn_47613": 0,
+   "tarpit_closes": 832,
+   "tarpit_sources": 205,
+   "tarpit_hold_s_median": 16.007,
+   "tarpit_hold_s_p90": 31.007,
+   "tarpit_hold_s_max": 3958.871,
+   "tarpit_hold_s_total": 52816.4,
+   "tarpit_bytes_total": 859273,
+   "memory_mb_median": 7.88,
+   "memory_mb_max": 8.43,
+   "cpu_s": 16.23,
+   "minutes_active": 1440
+  },
+  "oci-micro-b 2026-11-12": {
+   "arm": "highport",
+   "sessions": 0,
+   "sessions_47613": 0,
+   "syn_22": 969,
+   "syn_sources_22": 201,
+   "syn_47613": 0,
+   "tarpit_closes": 0,
+   "tarpit_sources": 0,
+   "tarpit_hold_s_median": null,
+   "tarpit_hold_s_p90": null,
+   "tarpit_hold_s_max": null,
+   "tarpit_hold_s_total": 0,
+   "tarpit_bytes_total": 0
+  },
+  "oci-micro-a 2026-11-13": {
+   "arm": "tarpit",
+   "sessions": 0,
+   "sessions_47613": 0,
+   "syn_22": 1866,
+   "syn_sources_22": 338,
+   "syn_47613": 0,
+   "tarpit_closes": 1213,
+   "tarpit_sources": 267,
+   "tarpit_hold_s_median": 3.002,
+   "tarpit_hold_s_p90": 23.034,
+   "tarpit_hold_s_max": 1552.746,
+   "tarpit_hold_s_total": 60592.3,
+   "tarpit_bytes_total": 979953,
+   "memory_mb_median": 7.98,
+   "memory_mb_max": 9.09,
+   "cpu_s": 17.11,
+   "minutes_active": 1440
+  },
+  "oci-micro-b 2026-11-13": {
+   "arm": "highport",
+   "sessions": 0,
+   "sessions_47613": 0,
+   "syn_22": 826,
+   "syn_sources_22": 207,
+   "syn_47613": 0,
+   "tarpit_closes": 0,
+   "tarpit_sources": 0,
+   "tarpit_hold_s_median": null,
+   "tarpit_hold_s_p90": null,
+   "tarpit_hold_s_max": null,
+   "tarpit_hold_s_total": 0,
+   "tarpit_bytes_total": 0
+  },
+  "oci-micro-a 2026-11-14": {
+   "arm": "tarpit",
+   "sessions": 4,
+   "sessions_47613": 4,
+   "syn_22": 2127,
+   "syn_sources_22": 309,
+   "syn_47613": 5,
+   "tarpit_closes": 1484,
+   "tarpit_sources": 237,
+   "tarpit_hold_s_median": 17.004,
+   "tarpit_hold_s_p90": 21.004,
+   "tarpit_hold_s_max": 1044.427,
+   "tarpit_hold_s_total": 57473.7,
+   "tarpit_bytes_total": 926790,
+   "memory_mb_median": 8.0,
+   "memory_mb_max": 8.61,
+   "cpu_s": 17.16,
+   "minutes_active": 1440
+  },
+  "oci-micro-b 2026-11-14": {
+   "arm": "highport",
+   "sessions": 4,
+   "sessions_47613": 4,
+   "syn_22": 777,
+   "syn_sources_22": 175,
+   "syn_47613": 5,
+   "tarpit_closes": 0,
+   "tarpit_sources": 0,
+   "tarpit_hold_s_median": null,
+   "tarpit_hold_s_p90": null,
+   "tarpit_hold_s_max": null,
+   "tarpit_hold_s_total": 0,
+   "tarpit_bytes_total": 0
+  },
+  "oci-micro-a 2026-11-15": {
+   "arm": "tarpit",
+   "sessions": 0,
+   "sessions_47613": 0,
+   "syn_22": 1542,
+   "syn_sources_22": 324,
+   "syn_47613": 0,
+   "tarpit_closes": 876,
+   "tarpit_sources": 256,
+   "tarpit_hold_s_median": 17.004,
+   "tarpit_hold_s_p90": 30.052,
+   "tarpit_hold_s_max": 1864.832,
+   "tarpit_hold_s_total": 50886.2,
+   "tarpit_bytes_total": 819840,
+   "memory_mb_median": 8.06,
+   "memory_mb_max": 8.73,
+   "cpu_s": 15.25,
+   "minutes_active": 1440
+  },
+  "oci-micro-b 2026-11-15": {
+   "arm": "highport",
+   "sessions": 0,
+   "sessions_47613": 0,
+   "syn_22": 977,
+   "syn_sources_22": 206,
+   "syn_47613": 0,
+   "tarpit_closes": 0,
+   "tarpit_sources": 0,
+   "tarpit_hold_s_median": null,
+   "tarpit_hold_s_p90": null,
+   "tarpit_hold_s_max": null,
+   "tarpit_hold_s_total": 0,
+   "tarpit_bytes_total": 0
+  },
+  "oci-micro-a 2026-11-18": {
+   "arm": "highport",
+   "sessions": 1,
+   "sessions_47613": 1,
+   "syn_22": 1237,
+   "syn_sources_22": 248,
+   "syn_47613": 1,
+   "tarpit_closes": 0,
+   "tarpit_sources": 0,
+   "tarpit_hold_s_median": null,
+   "tarpit_hold_s_p90": null,
+   "tarpit_hold_s_max": null,
+   "tarpit_hold_s_total": 0,
+   "tarpit_bytes_total": 0
+  },
+  "oci-micro-b 2026-11-18": {
+   "arm": "tarpit",
+   "sessions": 1,
+   "sessions_47613": 1,
+   "syn_22": 1231,
+   "syn_sources_22": 259,
+   "syn_47613": 1,
+   "tarpit_closes": 325,
+   "tarpit_sources": 175,
+   "tarpit_hold_s_median": 11.002,
+   "tarpit_hold_s_p90": 22.004,
+   "tarpit_hold_s_max": 1028.478,
+   "tarpit_hold_s_total": 21170.3,
+   "tarpit_bytes_total": 340661,
+   "memory_mb_median": 14.72,
+   "memory_mb_max": 17.08,
+   "cpu_s": 6.83,
+   "minutes_active": 1440
+  },
+  "oci-micro-a 2026-11-19": {
+   "arm": "highport",
+   "sessions": 0,
+   "sessions_47613": 0,
+   "syn_22": 1106,
+   "syn_sources_22": 193,
+   "syn_47613": 0,
+   "tarpit_closes": 0,
+   "tarpit_sources": 0,
+   "tarpit_hold_s_median": null,
+   "tarpit_hold_s_p90": null,
+   "tarpit_hold_s_max": null,
+   "tarpit_hold_s_total": 0,
+   "tarpit_bytes_total": 0
+  },
+  "oci-micro-b 2026-11-19": {
+   "arm": "tarpit",
+   "sessions": 0,
+   "sessions_47613": 0,
+   "syn_22": 1689,
+   "syn_sources_22": 245,
+   "syn_47613": 0,
+   "tarpit_closes": 766,
+   "tarpit_sources": 163,
+   "tarpit_hold_s_median": 15.004,
+   "tarpit_hold_s_p90": 20.006,
+   "tarpit_hold_s_max": 1034.526,
+   "tarpit_hold_s_total": 25783.5,
+   "tarpit_bytes_total": 413007,
+   "memory_mb_median": 14.69,
+   "memory_mb_max": 15.43,
+   "cpu_s": 8.81,
+   "minutes_active": 1440
+  },
+  "oci-micro-a 2026-11-20": {
+   "arm": "highport",
+   "sessions": 1,
+   "sessions_47613": 1,
+   "syn_22": 993,
+   "syn_sources_22": 192,
+   "syn_47613": 1,
+   "tarpit_closes": 0,
+   "tarpit_sources": 0,
+   "tarpit_hold_s_median": null,
+   "tarpit_hold_s_p90": null,
+   "tarpit_hold_s_max": null,
+   "tarpit_hold_s_total": 0,
+   "tarpit_bytes_total": 0
+  },
+  "oci-micro-b 2026-11-20": {
+   "arm": "tarpit",
+   "sessions": 1,
+   "sessions_47613": 1,
+   "syn_22": 1710,
+   "syn_sources_22": 266,
+   "syn_47613": 1,
+   "tarpit_closes": 822,
+   "tarpit_sources": 177,
+   "tarpit_hold_s_median": 15.004,
+   "tarpit_hold_s_p90": 21.006,
+   "tarpit_hold_s_max": 1044.429,
+   "tarpit_hold_s_total": 39780.4,
+   "tarpit_bytes_total": 640610,
+   "memory_mb_median": 14.73,
+   "memory_mb_max": 15.43,
+   "cpu_s": 12.95,
+   "minutes_active": 1440
+  },
+  "oci-micro-a 2026-11-21": {
+   "arm": "highport",
+   "sessions": 1,
+   "sessions_47613": 1,
+   "syn_22": 869,
+   "syn_sources_22": 209,
+   "syn_47613": 1,
+   "tarpit_closes": 0,
+   "tarpit_sources": 0,
+   "tarpit_hold_s_median": null,
+   "tarpit_hold_s_p90": null,
+   "tarpit_hold_s_max": null,
+   "tarpit_hold_s_total": 0,
+   "tarpit_bytes_total": 0
+  },
+  "oci-micro-b 2026-11-21": {
+   "arm": "tarpit",
+   "sessions": 2,
+   "sessions_47613": 2,
+   "syn_22": 1250,
+   "syn_sources_22": 221,
+   "syn_47613": 74,
+   "tarpit_closes": 391,
+   "tarpit_sources": 136,
+   "tarpit_hold_s_median": 11.002,
+   "tarpit_hold_s_p90": 32.007,
+   "tarpit_hold_s_max": 1539.185,
+   "tarpit_hold_s_total": 28461.5,
+   "tarpit_bytes_total": 463064,
+   "memory_mb_median": 14.75,
+   "memory_mb_max": 15.74,
+   "cpu_s": 9.01,
+   "minutes_active": 1440
+  }
+ },
+ "extra_days": {
+  "oci-micro-a 2026-11-16": {
+   "arm": "tarpit",
+   "sessions": 1,
+   "sessions_47613": 1,
+   "syn_22": 1587,
+   "syn_sources_22": 345,
+   "syn_47613": 1,
+   "tarpit_closes": 949,
+   "tarpit_sources": 277,
+   "tarpit_hold_s_median": 15.003,
+   "tarpit_hold_s_p90": 28.008,
+   "tarpit_hold_s_max": 1469.679,
+   "tarpit_hold_s_total": 43906.1,
+   "tarpit_bytes_total": 711126,
+   "memory_mb_median": 8.04,
+   "memory_mb_max": 8.67,
+   "cpu_s": 13.25,
+   "minutes_active": 1440
+  },
+  "oci-micro-b 2026-11-16": {
+   "arm": "highport",
+   "sessions": 1,
+   "sessions_47613": 1,
+   "syn_22": 910,
+   "syn_sources_22": 197,
+   "syn_47613": 1,
+   "tarpit_closes": 0,
+   "tarpit_sources": 0,
+   "tarpit_hold_s_median": null,
+   "tarpit_hold_s_p90": null,
+   "tarpit_hold_s_max": null,
+   "tarpit_hold_s_total": 0,
+   "tarpit_bytes_total": 0
+  }
+ }
+}

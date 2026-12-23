@@ -1,0 +1,37 @@
+{
+ "run": "2026-11-01_oci-micro-b_port-change",
+ "vm": "oci-micro-b",
+ "round": "L3",
+ "experiment": "port-change",
+ "window_utc": [
+  "2026-11-01T10:35:16.842250+00:00",
+  "2026-11-11T15:54:49.148010+00:00"
+ ],
+ "events": 184732,
+ "stats_minutes": 14720,
+ "env_snapshots": [
+  "2026-11-01T103450Z_L2_fail2ban.json",
+  "2026-11-01T103533Z_L3_port22.json",
+  "2026-11-01T103720Z_L3_port22.json",
+  "2026-11-01T104806Z_L3_port22.json",
+  "2026-11-06T053632Z_L3_port22.json",
+  "2026-11-06T053711Z_L3_highport.json",
+  "2026-11-06T053724Z_L3_highport.json"
+ ],
+ "recorder_versions": [
+  "0.2.8"
+ ],
+ "harness": "bench/",
+ "cut_at_utc": "2026-11-11T15:55:18+00:00",
+ "sha256": {
+  "env/2026-11-01T103450Z_L2_fail2ban.json": "e2bb3ffafc5088574a018251ceda38369212fd1078820adc7198c08a609d1408",
+  "env/2026-11-01T103533Z_L3_port22.json": "5269a1c4b190ca3a7b02db466ecb1eb77d84826b1ff35950377ddc5a77976308",
+  "env/2026-11-01T103720Z_L3_port22.json": "c8fc72aa71e1de1f4241b8c4b6697d67dfc7b2c86fe571b2e45411c6fe875c2c",
+  "env/2026-11-01T104806Z_L3_port22.json": "f0b543971afbcec78d18faa240ff2588f923c0c48eb1f7badde2a9223692dfe1",
+  "env/2026-11-06T053632Z_L3_port22.json": "2cbbdb5a5b5830bcd44d0feb2d5ff36585157675ed3bb85a2da44bd7107f3d3c",
+  "env/2026-11-06T053711Z_L3_highport.json": "2456bff78f0b6722c3f1b93b1493377a1a8642dcbd2c0987ed46f2de8dbc573d",
+  "env/2026-11-06T053724Z_L3_highport.json": "24651e24f856057e91b2c4a9deb54c1030ecb9d7fd9fb7a00e441d6e179a610d",
+  "events.jsonl": "6c7f319a61f391b2a494fc52318934e75397ade9d824eedec6070602fb2804f4",
+  "stats.jsonl": "4906e2ece4b71b7e51e96f76ef537946f331a425d9279349cc3ad0dee10328b5"
+ }
+}

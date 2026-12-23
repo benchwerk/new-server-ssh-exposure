@@ -1,0 +1,29 @@
+{
+ "run": "2026-09-29_oci-micro-a_first-contact",
+ "vm": "oci-micro-a",
+ "round": "M1",
+ "experiment": "first-contact",
+ "window_utc": [
+  "2026-09-29T18:00:53.273660+00:00",
+  "2026-09-30T11:34:50.246993+00:00"
+ ],
+ "events": 15714,
+ "stats_minutes": 1054,
+ "env_snapshots": [
+  "2026-09-29T173047Z_setup_baseline.json"
+ ],
+ "recorder_versions": [
+  "0.1.0"
+ ],
+ "harness": "bench/archive/v0.1.0-M1/",
+ "cut_at_utc": "2026-10-01T16:11:10+00:00",
+ "sha256": {
+  "cycles.jsonl": "7575c7bd8f33d2c9ce9ccd6d5dfae2884501e76ccabfa07e8bc12446fe6315f7",
+  "env/2026-09-29T173047Z_setup_baseline.json": "6057ccf34a21bd729ac529a76b5b3813087a3b307fa43ef56cc99fa11c715dbd",
+  "events.jsonl": "822f0b68668a74721658e2e14c1289ce7ee048ec3d20078d06acd7577f89d0fa",
+  "stats.jsonl": "c8651f58fef3f0219a602b61d335e709d41f4ea284dcc050c612d4425bf9ae8a"
+ },
+ "redacted": {
+  "events.jsonl": "1 x the VM's own public IP in scanner greetings -> <vm-ip>; sha256 is of the redacted file"
+ }
+}

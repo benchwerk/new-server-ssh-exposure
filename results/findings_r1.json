@@ -1,0 +1,1364 @@
+{
+ "measurement": "L0 traffic and R1 replay scoreboard",
+ "runs": [
+  "2026-09-30_oci-micro-a_baseline",
+  "2026-09-30_oci-micro-b_baseline"
+ ],
+ "window_utc": [
+  "2026-10-01",
+  "2026-10-07"
+ ],
+ "vm_days": 14,
+ "scope": "2 OCI VM.Standard.E2.1.Micro, eu-frankfurt-1, IPv4, port 22 only open, key-only sshd, PerSourcePenalties off (unshaped baseline), 2026-10-01 to 2026-10-07; replay = what a defence would have refused on identical traffic, not how bots react to being refused",
+ "tools": {
+  "crowdsec": "v1.8.1",
+  "fail2ban": "1.1.1"
+ },
+ "headline": {
+  "l0_sessions_per_vm_day_median": 1079.0,
+  "l0_sources_with_session_per_vm_day_median": 121.5,
+  "l0_sources_any_syn_per_vm_day_median": 202.0,
+  "f2b_normal_sessions_refused_share_median": 0.1764,
+  "f2b_aggressive_sessions_refused_share_median": 0.4464,
+  "f2b_matched_4h_sessions_refused_share_median": 0.3049,
+  "crowdsec_sessions_refused_share_median": 0.2706,
+  "penalties_simulator_sessions_refused_share_median": 0.0,
+  "f2b_normal_sources_never_triggered_share_median": 0.9556,
+  "f2b_aggressive_minus_normal_pp_median": 24.26,
+  "crowdsec_minus_f2b_normal_pp_median": 6.29,
+  "penalties_minus_f2b_normal_pp_median": -17.63
+ },
+ "prediction": {
+  "l0_sessions_per_vm_day": {
+   "predicted": "500-5000",
+   "falsified_if": "outside that range",
+   "measured": {
+    "median": 1079.0,
+    "min": 763,
+    "max": 1700,
+    "n": 14
+   },
+   "within_prediction": true,
+   "falsified": false
+  },
+  "l0_sources_per_vm_day": {
+   "predicted": "100-1000",
+   "falsified_if": "outside that range",
+   "measured": {
+    "with_session": {
+     "median": 121.5,
+     "min": 105,
+     "max": 136,
+     "n": 14
+    },
+    "any_syn": {
+     "median": 202.0,
+     "min": 180,
+     "max": 219,
+     "n": 14
+    }
+   },
+   "within_prediction": true,
+   "falsified": false
+  },
+  "l0_same_day_vm_difference": {
+   "predicted": "within +-30% on most days",
+   "falsified_if": "typical difference above 50%",
+   "measured": {
+    "sessions_days_within_30pct": 2,
+    "median_abs_pct": 36.72
+   },
+   "within_prediction": false,
+   "falsified": false
+  },
+  "f2b_sources_never_triggered_share": {
+   "predicted": ">= 0.70",
+   "falsified_if": "below 0.50",
+   "measured": 0.9556,
+   "within_prediction": true,
+   "falsified": false
+  },
+  "f2b_sessions_refused_share": {
+   "predicted": "0.20-0.50",
+   "falsified_if": "above 0.70",
+   "measured": 0.1764,
+   "within_prediction": false,
+   "falsified": false
+  },
+  "f2b_aggressive_minus_normal_pp": {
+   "predicted": "+5 to +15 pp",
+   "falsified_if": "above +25 pp",
+   "measured": 24.26,
+   "within_prediction": false,
+   "falsified": false
+  },
+  "crowdsec_minus_f2b_pp": {
+   "predicted": "within +-10 pp",
+   "falsified_if": "differ by more than 20 pp",
+   "measured": 6.29,
+   "within_prediction": true,
+   "falsified": false
+  },
+  "penalties_vs_f2b_sessions_refused": {
+   "predicted": "at least as many as fail2ban defaults",
+   "falsified_if": "fewer than fail2ban",
+   "measured": -17.63,
+   "within_prediction": false,
+   "falsified": true,
+   "note": "simulator, validated in L1 (results/findings_l1.json)"
+  }
+ },
+ "l0": {
+  "sessions": {
+   "per_vm_day": {
+    "oci-micro-a 2026-10-01": 916,
+    "oci-micro-a 2026-10-02": 763,
+    "oci-micro-a 2026-10-03": 1007,
+    "oci-micro-a 2026-10-04": 928,
+    "oci-micro-a 2026-10-05": 1025,
+    "oci-micro-a 2026-10-06": 1266,
+    "oci-micro-a 2026-10-07": 1133,
+    "oci-micro-b 2026-10-01": 1286,
+    "oci-micro-b 2026-10-02": 1005,
+    "oci-micro-b 2026-10-03": 1700,
+    "oci-micro-b 2026-10-04": 1280,
+    "oci-micro-b 2026-10-05": 934,
+    "oci-micro-b 2026-10-06": 1375,
+    "oci-micro-b 2026-10-07": 1549
+   },
+   "all_14": {
+    "median": 1079.0,
+    "min": 763,
+    "max": 1700,
+    "n": 14
+   },
+   "same_day_difference_b_vs_a_pct": {
+    "median": 36.7167,
+    "min": -8.878,
+    "max": 68.8183,
+    "n": 7
+   },
+   "days_within_30pct": 2
+  },
+  "attempts": {
+   "per_vm_day": {
+    "oci-micro-a 2026-10-01": 774,
+    "oci-micro-a 2026-10-02": 592,
+    "oci-micro-a 2026-10-03": 853,
+    "oci-micro-a 2026-10-04": 796,
+    "oci-micro-a 2026-10-05": 865,
+    "oci-micro-a 2026-10-06": 1101,
+    "oci-micro-a 2026-10-07": 987,
+    "oci-micro-b 2026-10-01": 1066,
+    "oci-micro-b 2026-10-02": 838,
+    "oci-micro-b 2026-10-03": 1534,
+    "oci-micro-b 2026-10-04": 1139,
+    "oci-micro-b 2026-10-05": 786,
+    "oci-micro-b 2026-10-06": 1181,
+    "oci-micro-b 2026-10-07": 1389
+   },
+   "all_14": {
+    "median": 926.0,
+    "min": 592,
+    "max": 1534,
+    "n": 14
+   },
+   "same_day_difference_b_vs_a_pct": {
+    "median": 40.7295,
+    "min": -9.1329,
+    "max": 79.8359,
+    "n": 7
+   },
+   "days_within_30pct": 2
+  },
+  "preauth_s": {
+   "per_vm_day": {
+    "oci-micro-a 2026-10-01": 4120.1,
+    "oci-micro-a 2026-10-02": 7270.2,
+    "oci-micro-a 2026-10-03": 6447.6,
+    "oci-micro-a 2026-10-04": 2843.6,
+    "oci-micro-a 2026-10-05": 3153.2,
+    "oci-micro-a 2026-10-06": 2968.3,
+    "oci-micro-a 2026-10-07": 4316.3,
+    "oci-micro-b 2026-10-01": 1775.3,
+    "oci-micro-b 2026-10-02": 5717.1,
+    "oci-micro-b 2026-10-03": 4078.8,
+    "oci-micro-b 2026-10-04": 4554.6,
+    "oci-micro-b 2026-10-05": 2115.6,
+    "oci-micro-b 2026-10-06": 8062.3,
+    "oci-micro-b 2026-10-07": 1650.2
+   },
+   "all_14": {
+    "median": 4099.45,
+    "min": 1650.2,
+    "max": 8062.3,
+    "n": 14
+   },
+   "same_day_difference_b_vs_a_pct": {
+    "median": -32.9063,
+    "min": -61.7682,
+    "max": 171.6134,
+    "n": 7
+   },
+   "days_within_30pct": 1
+  },
+  "sources": {
+   "per_vm_day": {
+    "oci-micro-a 2026-10-01": 121,
+    "oci-micro-a 2026-10-02": 117,
+    "oci-micro-a 2026-10-03": 105,
+    "oci-micro-a 2026-10-04": 106,
+    "oci-micro-a 2026-10-05": 120,
+    "oci-micro-a 2026-10-06": 130,
+    "oci-micro-a 2026-10-07": 126,
+    "oci-micro-b 2026-10-01": 115,
+    "oci-micro-b 2026-10-02": 122,
+    "oci-micro-b 2026-10-03": 136,
+    "oci-micro-b 2026-10-04": 113,
+    "oci-micro-b 2026-10-05": 125,
+    "oci-micro-b 2026-10-06": 122,
+    "oci-micro-b 2026-10-07": 128
+   },
+   "all_14": {
+    "median": 121.5,
+    "min": 105,
+    "max": 136,
+    "n": 14
+   },
+   "same_day_difference_b_vs_a_pct": {
+    "median": 4.1667,
+    "min": -6.1538,
+    "max": 29.5238,
+    "n": 7
+   },
+   "days_within_30pct": 7
+  },
+  "sources_any_syn": {
+   "per_vm_day": {
+    "oci-micro-a 2026-10-01": 206,
+    "oci-micro-a 2026-10-02": 189,
+    "oci-micro-a 2026-10-03": 180,
+    "oci-micro-a 2026-10-04": 211,
+    "oci-micro-a 2026-10-05": 201,
+    "oci-micro-a 2026-10-06": 215,
+    "oci-micro-a 2026-10-07": 197,
+    "oci-micro-b 2026-10-01": 192,
+    "oci-micro-b 2026-10-02": 203,
+    "oci-micro-b 2026-10-03": 219,
+    "oci-micro-b 2026-10-04": 217,
+    "oci-micro-b 2026-10-05": 203,
+    "oci-micro-b 2026-10-06": 196,
+    "oci-micro-b 2026-10-07": 200
+   },
+   "all_14": {
+    "median": 202.0,
+    "min": 180,
+    "max": 219,
+    "n": 14
+   },
+   "same_day_difference_b_vs_a_pct": {
+    "median": 1.5228,
+    "min": -8.8372,
+    "max": 21.6667,
+    "n": 7
+   },
+   "days_within_30pct": 7
+  },
+  "definitions": {
+   "sessions": "sshd sessions opened (Connection from), own excluded",
+   "sources": "distinct sources (HMAC) that opened at least one sshd session",
+   "sources_any_syn": "distinct sources (HMAC) that sent at least one SYN to port 22",
+   "attempts": "sessions with a login attempt",
+   "preauth_s": "pre-auth connection-seconds"
+  }
+ },
+ "defences": {
+  "fail2ban normal defaults": {
+   "per_vm_day": {
+    "sessions_refused_share": {
+     "oci-micro-a 2026-10-01": 0.1605,
+     "oci-micro-a 2026-10-02": 0.0275,
+     "oci-micro-a 2026-10-03": 0.0765,
+     "oci-micro-a 2026-10-04": 0.0334,
+     "oci-micro-a 2026-10-05": 0.121,
+     "oci-micro-a 2026-10-06": 0.207,
+     "oci-micro-a 2026-10-07": 0.2074,
+     "oci-micro-b 2026-10-01": 0.2963,
+     "oci-micro-b 2026-10-02": 0.1871,
+     "oci-micro-b 2026-10-03": 0.3635,
+     "oci-micro-b 2026-10-04": 0.1656,
+     "oci-micro-b 2026-10-05": 0.1188,
+     "oci-micro-b 2026-10-06": 0.3033,
+     "oci-micro-b 2026-10-07": 0.3221
+    },
+    "attempts_refused_share": {
+     "oci-micro-a 2026-10-01": 0.1899,
+     "oci-micro-a 2026-10-02": 0.0355,
+     "oci-micro-a 2026-10-03": 0.0844,
+     "oci-micro-a 2026-10-04": 0.0377,
+     "oci-micro-a 2026-10-05": 0.1434,
+     "oci-micro-a 2026-10-06": 0.2334,
+     "oci-micro-a 2026-10-07": 0.2371,
+     "oci-micro-b 2026-10-01": 0.3574,
+     "oci-micro-b 2026-10-02": 0.2243,
+     "oci-micro-b 2026-10-03": 0.4003,
+     "oci-micro-b 2026-10-04": 0.1853,
+     "oci-micro-b 2026-10-05": 0.1387,
+     "oci-micro-b 2026-10-06": 0.3506,
+     "oci-micro-b 2026-10-07": 0.3593
+    },
+    "preauth_s_refused_share": {
+     "oci-micro-a 2026-10-01": 0.1479,
+     "oci-micro-a 2026-10-02": 0.0061,
+     "oci-micro-a 2026-10-03": 0.0536,
+     "oci-micro-a 2026-10-04": 0.0537,
+     "oci-micro-a 2026-10-05": 0.0675,
+     "oci-micro-a 2026-10-06": 0.2925,
+     "oci-micro-a 2026-10-07": 0.4158,
+     "oci-micro-b 2026-10-01": 0.2005,
+     "oci-micro-b 2026-10-02": 0.0318,
+     "oci-micro-b 2026-10-03": 0.2775,
+     "oci-micro-b 2026-10-04": 0.2158,
+     "oci-micro-b 2026-10-05": 0.116,
+     "oci-micro-b 2026-10-06": 0.1313,
+     "oci-micro-b 2026-10-07": 0.2187
+    },
+    "sources_never_triggered_share": {
+     "oci-micro-a 2026-10-01": 0.9587,
+     "oci-micro-a 2026-10-02": 0.9744,
+     "oci-micro-a 2026-10-03": 0.9619,
+     "oci-micro-a 2026-10-04": 0.9717,
+     "oci-micro-a 2026-10-05": 0.95,
+     "oci-micro-a 2026-10-06": 0.9308,
+     "oci-micro-a 2026-10-07": 0.9524,
+     "oci-micro-b 2026-10-01": 0.9478,
+     "oci-micro-b 2026-10-02": 0.9508,
+     "oci-micro-b 2026-10-03": 0.9779,
+     "oci-micro-b 2026-10-04": 0.9381,
+     "oci-micro-b 2026-10-05": 0.96,
+     "oci-micro-b 2026-10-06": 0.959,
+     "oci-micro-b 2026-10-07": 0.8906
+    }
+   },
+   "all_14": {
+    "sessions_refused_share": {
+     "median": 0.1764,
+     "min": 0.0275,
+     "max": 0.3635,
+     "n": 14
+    },
+    "attempts_refused_share": {
+     "median": 0.2071,
+     "min": 0.0355,
+     "max": 0.4003,
+     "n": 14
+    },
+    "preauth_s_refused_share": {
+     "median": 0.1396,
+     "min": 0.0061,
+     "max": 0.4158,
+     "n": 14
+    },
+    "sources_never_triggered_share": {
+     "median": 0.9556,
+     "min": 0.8906,
+     "max": 0.9779,
+     "n": 14
+    }
+   },
+   "per_vm": {
+    "oci-micro-a": {
+     "sessions_refused_share": {
+      "median": 0.121,
+      "min": 0.0275,
+      "max": 0.2074,
+      "n": 7
+     },
+     "attempts_refused_share": {
+      "median": 0.1434,
+      "min": 0.0355,
+      "max": 0.2371,
+      "n": 7
+     },
+     "preauth_s_refused_share": {
+      "median": 0.0675,
+      "min": 0.0061,
+      "max": 0.4158,
+      "n": 7
+     },
+     "sources_never_triggered_share": {
+      "median": 0.9587,
+      "min": 0.9308,
+      "max": 0.9744,
+      "n": 7
+     }
+    },
+    "oci-micro-b": {
+     "sessions_refused_share": {
+      "median": 0.2963,
+      "min": 0.1188,
+      "max": 0.3635,
+      "n": 7
+     },
+     "attempts_refused_share": {
+      "median": 0.3506,
+      "min": 0.1387,
+      "max": 0.4003,
+      "n": 7
+     },
+     "preauth_s_refused_share": {
+      "median": 0.2005,
+      "min": 0.0318,
+      "max": 0.2775,
+      "n": 7
+     },
+     "sources_never_triggered_share": {
+      "median": 0.9508,
+      "min": 0.8906,
+      "max": 0.9779,
+      "n": 7
+     }
+    }
+   },
+   "same_day_vm_difference_pp": {
+    "sessions_refused_share": {
+     "median": 13.22,
+     "min": -0.22,
+     "max": 28.7,
+     "n": 7
+    },
+    "attempts_refused_share": {
+     "median": 14.76,
+     "min": -0.47,
+     "max": 31.59,
+     "n": 7
+    },
+    "preauth_s_refused_share": {
+     "median": 4.85,
+     "min": -19.71,
+     "max": 22.39,
+     "n": 7
+    },
+    "sources_never_triggered_share": {
+     "median": -1.09,
+     "min": -6.18,
+     "max": 2.82,
+     "n": 7
+    }
+   },
+   "bans_per_vm_day": {
+    "median": 14.5,
+    "min": 5,
+    "max": 36,
+    "n": 14
+   },
+   "fidelity": {
+    "vm_days_checked": 6,
+    "max_relative_gap_sessions_refused": 0.0076,
+    "vm_days_identical": 5
+   }
+  },
+  "fail2ban aggressive defaults": {
+   "per_vm_day": {
+    "sessions_refused_share": {
+     "oci-micro-a 2026-10-01": 0.405,
+     "oci-micro-a 2026-10-02": 0.1298,
+     "oci-micro-a 2026-10-03": 0.3615,
+     "oci-micro-a 2026-10-04": 0.2468,
+     "oci-micro-a 2026-10-05": 0.2888,
+     "oci-micro-a 2026-10-06": 0.4953,
+     "oci-micro-a 2026-10-07": 0.4819,
+     "oci-micro-b 2026-10-01": 0.5964,
+     "oci-micro-b 2026-10-02": 0.4109,
+     "oci-micro-b 2026-10-03": 0.6494,
+     "oci-micro-b 2026-10-04": 0.5695,
+     "oci-micro-b 2026-10-05": 0.2141,
+     "oci-micro-b 2026-10-06": 0.544,
+     "oci-micro-b 2026-10-07": 0.5578
+    },
+    "attempts_refused_share": {
+     "oci-micro-a 2026-10-01": 0.4742,
+     "oci-micro-a 2026-10-02": 0.1605,
+     "oci-micro-a 2026-10-03": 0.4127,
+     "oci-micro-a 2026-10-04": 0.2764,
+     "oci-micro-a 2026-10-05": 0.3341,
+     "oci-micro-a 2026-10-06": 0.5613,
+     "oci-micro-a 2026-10-07": 0.5481,
+     "oci-micro-b 2026-10-01": 0.6557,
+     "oci-micro-b 2026-10-02": 0.4797,
+     "oci-micro-b 2026-10-03": 0.7171,
+     "oci-micro-b 2026-10-04": 0.6365,
+     "oci-micro-b 2026-10-05": 0.2506,
+     "oci-micro-b 2026-10-06": 0.6147,
+     "oci-micro-b 2026-10-07": 0.6127
+    },
+    "preauth_s_refused_share": {
+     "oci-micro-a 2026-10-01": 0.4463,
+     "oci-micro-a 2026-10-02": 0.1225,
+     "oci-micro-a 2026-10-03": 0.2409,
+     "oci-micro-a 2026-10-04": 0.2914,
+     "oci-micro-a 2026-10-05": 0.2959,
+     "oci-micro-a 2026-10-06": 0.5878,
+     "oci-micro-a 2026-10-07": 0.7731,
+     "oci-micro-b 2026-10-01": 0.624,
+     "oci-micro-b 2026-10-02": 0.147,
+     "oci-micro-b 2026-10-03": 0.4319,
+     "oci-micro-b 2026-10-04": 0.5913,
+     "oci-micro-b 2026-10-05": 0.2349,
+     "oci-micro-b 2026-10-06": 0.4302,
+     "oci-micro-b 2026-10-07": 0.3624
+    },
+    "sources_never_triggered_share": {
+     "oci-micro-a 2026-10-01": 0.9008,
+     "oci-micro-a 2026-10-02": 0.9316,
+     "oci-micro-a 2026-10-03": 0.9143,
+     "oci-micro-a 2026-10-04": 0.9057,
+     "oci-micro-a 2026-10-05": 0.9083,
+     "oci-micro-a 2026-10-06": 0.8769,
+     "oci-micro-a 2026-10-07": 0.9206,
+     "oci-micro-b 2026-10-01": 0.9043,
+     "oci-micro-b 2026-10-02": 0.9098,
+     "oci-micro-b 2026-10-03": 0.9265,
+     "oci-micro-b 2026-10-04": 0.9292,
+     "oci-micro-b 2026-10-05": 0.928,
+     "oci-micro-b 2026-10-06": 0.8934,
+     "oci-micro-b 2026-10-07": 0.8438
+    }
+   },
+   "all_14": {
+    "sessions_refused_share": {
+     "median": 0.4464,
+     "min": 0.1298,
+     "max": 0.6494,
+     "n": 14
+    },
+    "attempts_refused_share": {
+     "median": 0.5139,
+     "min": 0.1605,
+     "max": 0.7171,
+     "n": 14
+    },
+    "preauth_s_refused_share": {
+     "median": 0.3963,
+     "min": 0.1225,
+     "max": 0.7731,
+     "n": 14
+    },
+    "sources_never_triggered_share": {
+     "median": 0.9091,
+     "min": 0.8438,
+     "max": 0.9316,
+     "n": 14
+    }
+   },
+   "per_vm": {
+    "oci-micro-a": {
+     "sessions_refused_share": {
+      "median": 0.3615,
+      "min": 0.1298,
+      "max": 0.4953,
+      "n": 7
+     },
+     "attempts_refused_share": {
+      "median": 0.4127,
+      "min": 0.1605,
+      "max": 0.5613,
+      "n": 7
+     },
+     "preauth_s_refused_share": {
+      "median": 0.2959,
+      "min": 0.1225,
+      "max": 0.7731,
+      "n": 7
+     },
+     "sources_never_triggered_share": {
+      "median": 0.9083,
+      "min": 0.8769,
+      "max": 0.9316,
+      "n": 7
+     }
+    },
+    "oci-micro-b": {
+     "sessions_refused_share": {
+      "median": 0.5578,
+      "min": 0.2141,
+      "max": 0.6494,
+      "n": 7
+     },
+     "attempts_refused_share": {
+      "median": 0.6147,
+      "min": 0.2506,
+      "max": 0.7171,
+      "n": 7
+     },
+     "preauth_s_refused_share": {
+      "median": 0.4302,
+      "min": 0.147,
+      "max": 0.624,
+      "n": 7
+     },
+     "sources_never_triggered_share": {
+      "median": 0.9098,
+      "min": 0.8438,
+      "max": 0.9292,
+      "n": 7
+     }
+    }
+   },
+   "same_day_vm_difference_pp": {
+    "sessions_refused_share": {
+     "median": 19.14,
+     "min": -7.47,
+     "max": 32.27,
+     "n": 7
+    },
+    "attempts_refused_share": {
+     "median": 18.15,
+     "min": -8.35,
+     "max": 36.01,
+     "n": 7
+    },
+    "preauth_s_refused_share": {
+     "median": 2.45,
+     "min": -41.07,
+     "max": 29.99,
+     "n": 7
+    },
+    "sources_never_triggered_share": {
+     "median": 1.22,
+     "min": -7.68,
+     "max": 2.35,
+     "n": 7
+    }
+   },
+   "bans_per_vm_day": {
+    "median": 105.5,
+    "min": 28,
+    "max": 228,
+    "n": 14
+   },
+   "fidelity": {
+    "vm_days_checked": 6,
+    "max_relative_gap_sessions_refused": 0.0016,
+    "vm_days_identical": 5
+   }
+  },
+  "fail2ban normal matched": {
+   "per_vm_day": {
+    "sessions_refused_share": {
+     "oci-micro-a 2026-10-01": 0.1921,
+     "oci-micro-a 2026-10-02": 0.0524,
+     "oci-micro-a 2026-10-03": 0.1301,
+     "oci-micro-a 2026-10-04": 0.0517,
+     "oci-micro-a 2026-10-05": 0.1873,
+     "oci-micro-a 2026-10-06": 0.3468,
+     "oci-micro-a 2026-10-07": 0.3063,
+     "oci-micro-b 2026-10-01": 0.3639,
+     "oci-micro-b 2026-10-02": 0.3035,
+     "oci-micro-b 2026-10-03": 0.5259,
+     "oci-micro-b 2026-10-04": 0.3578,
+     "oci-micro-b 2026-10-05": 0.1852,
+     "oci-micro-b 2026-10-06": 0.344,
+     "oci-micro-b 2026-10-07": 0.4074
+    },
+    "attempts_refused_share": {
+     "oci-micro-a 2026-10-01": 0.2274,
+     "oci-micro-a 2026-10-02": 0.0676,
+     "oci-micro-a 2026-10-03": 0.1477,
+     "oci-micro-a 2026-10-04": 0.059,
+     "oci-micro-a 2026-10-05": 0.222,
+     "oci-micro-a 2026-10-06": 0.3942,
+     "oci-micro-a 2026-10-07": 0.3506,
+     "oci-micro-b 2026-10-01": 0.4381,
+     "oci-micro-b 2026-10-02": 0.364,
+     "oci-micro-b 2026-10-03": 0.5802,
+     "oci-micro-b 2026-10-04": 0.3995,
+     "oci-micro-b 2026-10-05": 0.2163,
+     "oci-micro-b 2026-10-06": 0.3963,
+     "oci-micro-b 2026-10-07": 0.4543
+    },
+    "preauth_s_refused_share": {
+     "oci-micro-a 2026-10-01": 0.1816,
+     "oci-micro-a 2026-10-02": 0.0136,
+     "oci-micro-a 2026-10-03": 0.1063,
+     "oci-micro-a 2026-10-04": 0.0668,
+     "oci-micro-a 2026-10-05": 0.0881,
+     "oci-micro-a 2026-10-06": 0.3465,
+     "oci-micro-a 2026-10-07": 0.6063,
+     "oci-micro-b 2026-10-01": 0.214,
+     "oci-micro-b 2026-10-02": 0.0487,
+     "oci-micro-b 2026-10-03": 0.3701,
+     "oci-micro-b 2026-10-04": 0.3201,
+     "oci-micro-b 2026-10-05": 0.1983,
+     "oci-micro-b 2026-10-06": 0.1726,
+     "oci-micro-b 2026-10-07": 0.2396
+    },
+    "sources_never_triggered_share": {
+     "oci-micro-a 2026-10-01": 0.9587,
+     "oci-micro-a 2026-10-02": 0.9744,
+     "oci-micro-a 2026-10-03": 0.9619,
+     "oci-micro-a 2026-10-04": 0.9717,
+     "oci-micro-a 2026-10-05": 0.95,
+     "oci-micro-a 2026-10-06": 0.9308,
+     "oci-micro-a 2026-10-07": 0.9524,
+     "oci-micro-b 2026-10-01": 0.9478,
+     "oci-micro-b 2026-10-02": 0.9508,
+     "oci-micro-b 2026-10-03": 0.9779,
+     "oci-micro-b 2026-10-04": 0.9381,
+     "oci-micro-b 2026-10-05": 0.96,
+     "oci-micro-b 2026-10-06": 0.959,
+     "oci-micro-b 2026-10-07": 0.8906
+    }
+   },
+   "all_14": {
+    "sessions_refused_share": {
+     "median": 0.3049,
+     "min": 0.0517,
+     "max": 0.5259,
+     "n": 14
+    },
+    "attempts_refused_share": {
+     "median": 0.3573,
+     "min": 0.059,
+     "max": 0.5802,
+     "n": 14
+    },
+    "preauth_s_refused_share": {
+     "median": 0.19,
+     "min": 0.0136,
+     "max": 0.6063,
+     "n": 14
+    },
+    "sources_never_triggered_share": {
+     "median": 0.9556,
+     "min": 0.8906,
+     "max": 0.9779,
+     "n": 14
+    }
+   },
+   "per_vm": {
+    "oci-micro-a": {
+     "sessions_refused_share": {
+      "median": 0.1873,
+      "min": 0.0517,
+      "max": 0.3468,
+      "n": 7
+     },
+     "attempts_refused_share": {
+      "median": 0.222,
+      "min": 0.059,
+      "max": 0.3942,
+      "n": 7
+     },
+     "preauth_s_refused_share": {
+      "median": 0.1063,
+      "min": 0.0136,
+      "max": 0.6063,
+      "n": 7
+     },
+     "sources_never_triggered_share": {
+      "median": 0.9587,
+      "min": 0.9308,
+      "max": 0.9744,
+      "n": 7
+     }
+    },
+    "oci-micro-b": {
+     "sessions_refused_share": {
+      "median": 0.3578,
+      "min": 0.1852,
+      "max": 0.5259,
+      "n": 7
+     },
+     "attempts_refused_share": {
+      "median": 0.3995,
+      "min": 0.2163,
+      "max": 0.5802,
+      "n": 7
+     },
+     "preauth_s_refused_share": {
+      "median": 0.214,
+      "min": 0.0487,
+      "max": 0.3701,
+      "n": 7
+     },
+     "sources_never_triggered_share": {
+      "median": 0.9508,
+      "min": 0.8906,
+      "max": 0.9779,
+      "n": 7
+     }
+    }
+   },
+   "same_day_vm_difference_pp": {
+    "sessions_refused_share": {
+     "median": 17.18,
+     "min": -0.28,
+     "max": 39.58,
+     "n": 7
+    },
+    "attempts_refused_share": {
+     "median": 21.07,
+     "min": -0.57,
+     "max": 43.25,
+     "n": 7
+    },
+    "preauth_s_refused_share": {
+     "median": 3.51,
+     "min": -36.67,
+     "max": 26.38,
+     "n": 7
+    },
+    "sources_never_triggered_share": {
+     "median": -1.09,
+     "min": -6.18,
+     "max": 2.82,
+     "n": 7
+    }
+   },
+   "bans_per_vm_day": {
+    "median": 6.0,
+    "min": 3,
+    "max": 14,
+    "n": 14
+   },
+   "fidelity": null
+  },
+  "crowdsec defaults": {
+   "per_vm_day": {
+    "sessions_refused_share": {
+     "oci-micro-a 2026-10-01": 0.2718,
+     "oci-micro-a 2026-10-02": 0.0131,
+     "oci-micro-a 2026-10-03": 0.2195,
+     "oci-micro-a 2026-10-04": 0.0528,
+     "oci-micro-a 2026-10-05": 0.1815,
+     "oci-micro-a 2026-10-06": 0.2694,
+     "oci-micro-a 2026-10-07": 0.3045,
+     "oci-micro-b 2026-10-01": 0.3328,
+     "oci-micro-b 2026-10-02": 0.2498,
+     "oci-micro-b 2026-10-03": 0.5529,
+     "oci-micro-b 2026-10-04": 0.2891,
+     "oci-micro-b 2026-10-05": 0.182,
+     "oci-micro-b 2026-10-06": 0.4436,
+     "oci-micro-b 2026-10-07": 0.3409
+    },
+    "attempts_refused_share": {
+     "oci-micro-a 2026-10-01": 0.3217,
+     "oci-micro-a 2026-10-02": 0.0152,
+     "oci-micro-a 2026-10-03": 0.2462,
+     "oci-micro-a 2026-10-04": 0.059,
+     "oci-micro-a 2026-10-05": 0.2092,
+     "oci-micro-a 2026-10-06": 0.3052,
+     "oci-micro-a 2026-10-07": 0.3485,
+     "oci-micro-b 2026-10-01": 0.4015,
+     "oci-micro-b 2026-10-02": 0.2995,
+     "oci-micro-b 2026-10-03": 0.6095,
+     "oci-micro-b 2026-10-04": 0.3222,
+     "oci-micro-b 2026-10-05": 0.2137,
+     "oci-micro-b 2026-10-06": 0.5055,
+     "oci-micro-b 2026-10-07": 0.3751
+    },
+    "preauth_s_refused_share": {
+     "oci-micro-a 2026-10-01": 0.3372,
+     "oci-micro-a 2026-10-02": 0.0181,
+     "oci-micro-a 2026-10-03": 0.2062,
+     "oci-micro-a 2026-10-04": 0.1242,
+     "oci-micro-a 2026-10-05": 0.2889,
+     "oci-micro-a 2026-10-06": 0.4038,
+     "oci-micro-a 2026-10-07": 0.6715,
+     "oci-micro-b 2026-10-01": 0.2514,
+     "oci-micro-b 2026-10-02": 0.0522,
+     "oci-micro-b 2026-10-03": 0.3937,
+     "oci-micro-b 2026-10-04": 0.3964,
+     "oci-micro-b 2026-10-05": 0.1446,
+     "oci-micro-b 2026-10-06": 0.3214,
+     "oci-micro-b 2026-10-07": 0.2471
+    },
+    "sources_never_triggered_share": {
+     "oci-micro-a 2026-10-01": 0.9587,
+     "oci-micro-a 2026-10-02": 0.9829,
+     "oci-micro-a 2026-10-03": 0.9429,
+     "oci-micro-a 2026-10-04": 0.9811,
+     "oci-micro-a 2026-10-05": 0.95,
+     "oci-micro-a 2026-10-06": 0.9385,
+     "oci-micro-a 2026-10-07": 0.9683,
+     "oci-micro-b 2026-10-01": 0.9739,
+     "oci-micro-b 2026-10-02": 0.959,
+     "oci-micro-b 2026-10-03": 0.9779,
+     "oci-micro-b 2026-10-04": 0.9469,
+     "oci-micro-b 2026-10-05": 0.96,
+     "oci-micro-b 2026-10-06": 0.959,
+     "oci-micro-b 2026-10-07": 0.9375
+    }
+   },
+   "all_14": {
+    "sessions_refused_share": {
+     "median": 0.2706,
+     "min": 0.0131,
+     "max": 0.5529,
+     "n": 14
+    },
+    "attempts_refused_share": {
+     "median": 0.3135,
+     "min": 0.0152,
+     "max": 0.6095,
+     "n": 14
+    },
+    "preauth_s_refused_share": {
+     "median": 0.2702,
+     "min": 0.0181,
+     "max": 0.6715,
+     "n": 14
+    },
+    "sources_never_triggered_share": {
+     "median": 0.959,
+     "min": 0.9375,
+     "max": 0.9829,
+     "n": 14
+    }
+   },
+   "per_vm": {
+    "oci-micro-a": {
+     "sessions_refused_share": {
+      "median": 0.2195,
+      "min": 0.0131,
+      "max": 0.3045,
+      "n": 7
+     },
+     "attempts_refused_share": {
+      "median": 0.2462,
+      "min": 0.0152,
+      "max": 0.3485,
+      "n": 7
+     },
+     "preauth_s_refused_share": {
+      "median": 0.2889,
+      "min": 0.0181,
+      "max": 0.6715,
+      "n": 7
+     },
+     "sources_never_triggered_share": {
+      "median": 0.9587,
+      "min": 0.9385,
+      "max": 0.9829,
+      "n": 7
+     }
+    },
+    "oci-micro-b": {
+     "sessions_refused_share": {
+      "median": 0.3328,
+      "min": 0.182,
+      "max": 0.5529,
+      "n": 7
+     },
+     "attempts_refused_share": {
+      "median": 0.3751,
+      "min": 0.2137,
+      "max": 0.6095,
+      "n": 7
+     },
+     "preauth_s_refused_share": {
+      "median": 0.2514,
+      "min": 0.0522,
+      "max": 0.3964,
+      "n": 7
+     },
+     "sources_never_triggered_share": {
+      "median": 0.959,
+      "min": 0.9375,
+      "max": 0.9779,
+      "n": 7
+     }
+    }
+   },
+   "same_day_vm_difference_pp": {
+    "sessions_refused_share": {
+     "median": 17.42,
+     "min": 0.05,
+     "max": 33.34,
+     "n": 7
+    },
+    "attempts_refused_share": {
+     "median": 20.03,
+     "min": 0.45,
+     "max": 36.33,
+     "n": 7
+    },
+    "preauth_s_refused_share": {
+     "median": -8.24,
+     "min": -42.44,
+     "max": 27.22,
+     "n": 7
+    },
+    "sources_never_triggered_share": {
+     "median": 1.0,
+     "min": -3.42,
+     "max": 3.5,
+     "n": 7
+    }
+   },
+   "bans_per_vm_day": {
+    "median": 5.0,
+    "min": 2,
+    "max": 8,
+    "n": 14
+   },
+   "fidelity": {
+    "vm_days_checked": 6,
+    "max_relative_gap_sessions_refused": 0.0,
+    "vm_days_identical": 6
+   }
+  },
+  "PerSourcePenalties (simulator)": {
+   "per_vm_day": {
+    "sessions_refused_share": {
+     "oci-micro-a 2026-10-01": 0.0,
+     "oci-micro-a 2026-10-02": 0.0,
+     "oci-micro-a 2026-10-03": 0.0,
+     "oci-micro-a 2026-10-04": 0.0,
+     "oci-micro-a 2026-10-05": 0.0,
+     "oci-micro-a 2026-10-06": 0.0,
+     "oci-micro-a 2026-10-07": 0.0,
+     "oci-micro-b 2026-10-01": 0.0,
+     "oci-micro-b 2026-10-02": 0.0,
+     "oci-micro-b 2026-10-03": 0.0,
+     "oci-micro-b 2026-10-04": 0.0,
+     "oci-micro-b 2026-10-05": 0.0,
+     "oci-micro-b 2026-10-06": 0.0,
+     "oci-micro-b 2026-10-07": 0.0
+    },
+    "attempts_refused_share": {
+     "oci-micro-a 2026-10-01": 0.0,
+     "oci-micro-a 2026-10-02": 0.0,
+     "oci-micro-a 2026-10-03": 0.0,
+     "oci-micro-a 2026-10-04": 0.0,
+     "oci-micro-a 2026-10-05": 0.0,
+     "oci-micro-a 2026-10-06": 0.0,
+     "oci-micro-a 2026-10-07": 0.0,
+     "oci-micro-b 2026-10-01": 0.0,
+     "oci-micro-b 2026-10-02": 0.0,
+     "oci-micro-b 2026-10-03": 0.0,
+     "oci-micro-b 2026-10-04": 0.0,
+     "oci-micro-b 2026-10-05": 0.0,
+     "oci-micro-b 2026-10-06": 0.0,
+     "oci-micro-b 2026-10-07": 0.0
+    },
+    "preauth_s_refused_share": {
+     "oci-micro-a 2026-10-01": 0.0,
+     "oci-micro-a 2026-10-02": 0.0,
+     "oci-micro-a 2026-10-03": 0.0,
+     "oci-micro-a 2026-10-04": 0.0,
+     "oci-micro-a 2026-10-05": 0.0,
+     "oci-micro-a 2026-10-06": 0.0,
+     "oci-micro-a 2026-10-07": 0.0,
+     "oci-micro-b 2026-10-01": 0.0,
+     "oci-micro-b 2026-10-02": 0.0,
+     "oci-micro-b 2026-10-03": 0.0,
+     "oci-micro-b 2026-10-04": 0.0,
+     "oci-micro-b 2026-10-05": 0.0,
+     "oci-micro-b 2026-10-06": 0.0,
+     "oci-micro-b 2026-10-07": 0.0
+    },
+    "sources_never_triggered_share": {
+     "oci-micro-a 2026-10-01": 1.0,
+     "oci-micro-a 2026-10-02": 1.0,
+     "oci-micro-a 2026-10-03": 1.0,
+     "oci-micro-a 2026-10-04": 1.0,
+     "oci-micro-a 2026-10-05": 1.0,
+     "oci-micro-a 2026-10-06": 1.0,
+     "oci-micro-a 2026-10-07": 1.0,
+     "oci-micro-b 2026-10-01": 1.0,
+     "oci-micro-b 2026-10-02": 1.0,
+     "oci-micro-b 2026-10-03": 1.0,
+     "oci-micro-b 2026-10-04": 1.0,
+     "oci-micro-b 2026-10-05": 1.0,
+     "oci-micro-b 2026-10-06": 1.0,
+     "oci-micro-b 2026-10-07": 1.0
+    }
+   },
+   "all_14": {
+    "sessions_refused_share": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 14
+    },
+    "attempts_refused_share": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 14
+    },
+    "preauth_s_refused_share": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 14
+    },
+    "sources_never_triggered_share": {
+     "median": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 14
+    }
+   },
+   "per_vm": {
+    "oci-micro-a": {
+     "sessions_refused_share": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 7
+     },
+     "attempts_refused_share": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 7
+     },
+     "preauth_s_refused_share": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 7
+     },
+     "sources_never_triggered_share": {
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 7
+     }
+    },
+    "oci-micro-b": {
+     "sessions_refused_share": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 7
+     },
+     "attempts_refused_share": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 7
+     },
+     "preauth_s_refused_share": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 7
+     },
+     "sources_never_triggered_share": {
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 7
+     }
+    }
+   },
+   "same_day_vm_difference_pp": {
+    "sessions_refused_share": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 7
+    },
+    "attempts_refused_share": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 7
+    },
+    "preauth_s_refused_share": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 7
+    },
+    "sources_never_triggered_share": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 7
+    }
+   },
+   "bans_per_vm_day": null,
+   "fidelity": null,
+   "status": "simulator; validated against sshd's own decisions in L1 (results/findings_l1.json: per attempt and per source)"
+  }
+ },
+ "fidelity_per_vm_day": {
+  "oci-micro-a 2026-10-01": {
+   "normal/defaults": {
+    "bans_rebuilt": 11,
+    "bans_real": 11,
+    "refused_rebuilt": 147,
+    "refused_real": 147,
+    "banned_sources_only_one_side": 0,
+    "refused_sessions_only_one_side": 0
+   },
+   "aggressive/defaults": {
+    "bans_rebuilt": 91,
+    "bans_real": 91,
+    "refused_rebuilt": 371,
+    "refused_real": 371,
+    "banned_sources_only_one_side": 0,
+    "refused_sessions_only_one_side": 0
+   },
+   "crowdsec/defaults": {
+    "bans_rebuilt": 5,
+    "bans_real": 5,
+    "refused_rebuilt": 249,
+    "refused_real": 249,
+    "banned_sources_only_one_side": 0,
+    "refused_sessions_only_one_side": 0
+   }
+  },
+  "oci-micro-a 2026-10-06": {
+   "normal/defaults": {
+    "bans_rebuilt": 30,
+    "bans_real": 30,
+    "refused_rebuilt": 262,
+    "refused_real": 264,
+    "banned_sources_only_one_side": 0,
+    "refused_sessions_only_one_side": 2
+   },
+   "aggressive/defaults": {
+    "bans_rebuilt": 133,
+    "bans_real": 133,
+    "refused_rebuilt": 627,
+    "refused_real": 628,
+    "banned_sources_only_one_side": 0,
+    "refused_sessions_only_one_side": 1
+   },
+   "crowdsec/defaults": {
+    "bans_rebuilt": 8,
+    "bans_real": 8,
+    "refused_rebuilt": 341,
+    "refused_real": 341,
+    "banned_sources_only_one_side": 0,
+    "refused_sessions_only_one_side": 0
+   }
+  },
+  "oci-micro-a 2026-10-07": {
+   "normal/defaults": {
+    "bans_rebuilt": 17,
+    "bans_real": 17,
+    "refused_rebuilt": 235,
+    "refused_real": 235,
+    "banned_sources_only_one_side": 0,
+    "refused_sessions_only_one_side": 0
+   },
+   "aggressive/defaults": {
+    "bans_rebuilt": 116,
+    "bans_real": 116,
+    "refused_rebuilt": 546,
+    "refused_real": 546,
+    "banned_sources_only_one_side": 0,
+    "refused_sessions_only_one_side": 0
+   },
+   "crowdsec/defaults": {
+    "bans_rebuilt": 4,
+    "bans_real": 4,
+    "refused_rebuilt": 345,
+    "refused_real": 345,
+    "banned_sources_only_one_side": 0,
+    "refused_sessions_only_one_side": 0
+   }
+  },
+  "oci-micro-b 2026-10-01": {
+   "normal/defaults": {
+    "bans_rebuilt": 15,
+    "bans_real": 15,
+    "refused_rebuilt": 381,
+    "refused_real": 381,
+    "banned_sources_only_one_side": 0,
+    "refused_sessions_only_one_side": 0
+   },
+   "aggressive/defaults": {
+    "bans_rebuilt": 154,
+    "bans_real": 154,
+    "refused_rebuilt": 767,
+    "refused_real": 767,
+    "banned_sources_only_one_side": 0,
+    "refused_sessions_only_one_side": 0
+   },
+   "crowdsec/defaults": {
+    "bans_rebuilt": 3,
+    "bans_real": 3,
+    "refused_rebuilt": 428,
+    "refused_real": 428,
+    "banned_sources_only_one_side": 0,
+    "refused_sessions_only_one_side": 0
+   }
+  },
+  "oci-micro-b 2026-10-06": {
+   "normal/defaults": {
+    "bans_rebuilt": 14,
+    "bans_real": 14,
+    "refused_rebuilt": 417,
+    "refused_real": 417,
+    "banned_sources_only_one_side": 0,
+    "refused_sessions_only_one_side": 0
+   },
+   "aggressive/defaults": {
+    "bans_rebuilt": 160,
+    "bans_real": 160,
+    "refused_rebuilt": 748,
+    "refused_real": 748,
+    "banned_sources_only_one_side": 0,
+    "refused_sessions_only_one_side": 0
+   },
+   "crowdsec/defaults": {
+    "bans_rebuilt": 5,
+    "bans_real": 5,
+    "refused_rebuilt": 610,
+    "refused_real": 610,
+    "banned_sources_only_one_side": 0,
+    "refused_sessions_only_one_side": 0
+   }
+  },
+  "oci-micro-b 2026-10-07": {
+   "normal/defaults": {
+    "bans_rebuilt": 36,
+    "bans_real": 36,
+    "refused_rebuilt": 499,
+    "refused_real": 499,
+    "banned_sources_only_one_side": 0,
+    "refused_sessions_only_one_side": 0
+   },
+   "aggressive/defaults": {
+    "bans_rebuilt": 212,
+    "bans_real": 212,
+    "refused_rebuilt": 864,
+    "refused_real": 864,
+    "banned_sources_only_one_side": 0,
+    "refused_sessions_only_one_side": 0
+   },
+   "crowdsec/defaults": {
+    "bans_rebuilt": 8,
+    "bans_real": 8,
+    "refused_rebuilt": 528,
+    "refused_real": 528,
+    "banned_sources_only_one_side": 0,
+    "refused_sessions_only_one_side": 0
+   }
+  }
+ },
+ "determinism_sha256": {
+  "oci-micro-a 2026-10-01": "1803a36a6e7e88f339e6d6047e95ec90749342e6562dd42c8e3d9bc3ddf56672",
+  "oci-micro-a 2026-10-02": "f52015967f791dc18011acffe7a7e899b052d2aa698ed025990b5a9b3cd51594",
+  "oci-micro-a 2026-10-03": "780d787cff424a39a1f2af67bd267a24fab1677968774939d8c08a08f08dce6a",
+  "oci-micro-a 2026-10-04": "b07e193956f2183ffc9468fa0e8c27ddb1ad0781e1d7e2dacb95079f5c029bd2",
+  "oci-micro-a 2026-10-05": "d42c391ae75631e23997aa62fe8d2a5382cf860f7e00d62dffd1154edbcf0cae",
+  "oci-micro-a 2026-10-06": "22b6d02494db81683550e68c6245474cc6e4e61b14c284511a73f5796edd5984",
+  "oci-micro-a 2026-10-07": "ffe986e65a1264fdb8c25c62b86e74a0b2edc39d853db6b2941ff12bac7c4504",
+  "oci-micro-b 2026-10-01": "dad939a88ca440517014b6d452d60f69269ec8a83f6ed323a05794790326bac7",
+  "oci-micro-b 2026-10-02": "1b00d4d8260135865a8b74cf02c5e600f5b62a6af8253f4301390c89a309cc4c",
+  "oci-micro-b 2026-10-03": "02f9c65c787234fb1915c4387eb8d619550e4d928044cd336e3c865b28dc0c1d",
+  "oci-micro-b 2026-10-04": "f6afb222464a9e8e303a23d15f77c5998e685a6c80bf4e598f53b43799d1eeb4",
+  "oci-micro-b 2026-10-05": "afbb7679734d6b617ef3e594923f2e4eeed4976a9b20b5baa57fec028125ae61",
+  "oci-micro-b 2026-10-06": "cdd08d2c0dc52d54c9e1394c06f7b8965adbdc5c3b5d18030303ff94f5e886c4",
+  "oci-micro-b 2026-10-07": "c8c1d83314f763eba1e4412c06ee1c43179ea917468ecb7f52c257d3f23b03bb"
+ }
+}

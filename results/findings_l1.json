@@ -1,0 +1,471 @@
+{
+ "measurement": "L1 PerSourcePenalties default vs off (live crossover) and R1 simulator validation",
+ "runs": [
+  "2026-10-08_oci-micro-a_penalties",
+  "2026-10-08_oci-micro-b_penalties"
+ ],
+ "phases": {
+  "1": "2026-10-09..12 on oci-micro-a",
+  "2": "2026-10-14..17 on oci-micro-b",
+  "excluded": "2026-10-13 (changeover)"
+ },
+ "scope": "2 OCI VM.Standard.E2.1.Micro, eu-frankfurt-1, IPv4, port 22, key-only sshd (OpenSSH 10.2p1), PerSourcePenalties sshd defaults vs off, own IPs exempt; 8 same-day pairs",
+ "headline": {
+  "preauth_s_on_vs_off_median": -0.2775,
+  "sessions_on_vs_off_median": -0.0219,
+  "attempts_on_vs_off_median": 0.0897,
+  "l0_aa_preauth_s_same_day_max_abs": 1.7161,
+  "drops_logged_on_arm_total": 38,
+  "drops_unlogged_on_arm_total": 430,
+  "days_with_penalty_drops_on_arm": 4,
+  "simulator_validated": true,
+  "simulator_attempt_disagreement": 0.0,
+  "simulator_sources_activated_live_sim_both": [
+   2,
+   2,
+   2
+  ],
+  "sim_refused_share_on_off_arm_median": 0.0244
+ },
+ "prediction": {
+  "preauth_s_on_vs_off": {
+   "predicted": "-30% or more",
+   "falsified_if": "within the A/A spread",
+   "measured": {
+    "median": -0.2775,
+    "min": -0.5278,
+    "max": 0.6175,
+    "l0_aa_max_abs": 1.7161
+   },
+   "within_prediction": false,
+   "falsified": true
+  }
+ },
+ "per_vm_day": {
+  "oci-micro-a 2026-10-09": {
+   "arm": "penalties-default",
+   "sessions": 893,
+   "attempts": 767,
+   "preauth_s": 2545.7,
+   "syn": 1722,
+   "drops_logged": 8,
+   "drops_unlogged": 0,
+   "maxstartups_drops": 0
+  },
+  "oci-micro-b 2026-10-09": {
+   "arm": "baseline",
+   "sessions": 1676,
+   "attempts": 1510,
+   "preauth_s": 4606.5,
+   "syn": 2495,
+   "drops_logged": 0,
+   "drops_unlogged": 0,
+   "maxstartups_drops": 0
+  },
+  "oci-micro-a 2026-10-10": {
+   "arm": "penalties-default",
+   "sessions": 1008,
+   "attempts": 846,
+   "preauth_s": 2417.9,
+   "syn": 1931,
+   "drops_logged": 0,
+   "drops_unlogged": 0,
+   "maxstartups_drops": 0
+  },
+  "oci-micro-b 2026-10-10": {
+   "arm": "baseline",
+   "sessions": 1356,
+   "attempts": 1215,
+   "preauth_s": 3566.8,
+   "syn": 2188,
+   "drops_logged": 0,
+   "drops_unlogged": 0,
+   "maxstartups_drops": 0
+  },
+  "oci-micro-a 2026-10-11": {
+   "arm": "penalties-default",
+   "sessions": 1824,
+   "attempts": 1597,
+   "preauth_s": 3383.5,
+   "syn": 2900,
+   "drops_logged": 14,
+   "drops_unlogged": 138,
+   "maxstartups_drops": 6
+  },
+  "oci-micro-b 2026-10-11": {
+   "arm": "baseline",
+   "sessions": 1250,
+   "attempts": 868,
+   "preauth_s": 3392.8,
+   "syn": 2052,
+   "drops_logged": 0,
+   "drops_unlogged": 0,
+   "maxstartups_drops": 0
+  },
+  "oci-micro-a 2026-10-12": {
+   "arm": "penalties-default",
+   "sessions": 2106,
+   "attempts": 1947,
+   "preauth_s": 4602.0,
+   "syn": 2845,
+   "drops_logged": 0,
+   "drops_unlogged": 0,
+   "maxstartups_drops": 0
+  },
+  "oci-micro-b 2026-10-12": {
+   "arm": "baseline",
+   "sessions": 2388,
+   "attempts": 1789,
+   "preauth_s": 9746.1,
+   "syn": 3171,
+   "drops_logged": 0,
+   "drops_unlogged": 0,
+   "maxstartups_drops": 1
+  },
+  "oci-micro-a 2026-10-14": {
+   "arm": "baseline",
+   "sessions": 1514,
+   "attempts": 1380,
+   "preauth_s": 3901.5,
+   "syn": 2234,
+   "drops_logged": 0,
+   "drops_unlogged": 0,
+   "maxstartups_drops": 0
+  },
+  "oci-micro-b 2026-10-14": {
+   "arm": "penalties-default",
+   "sessions": 1120,
+   "attempts": 957,
+   "preauth_s": 2475.0,
+   "syn": 2252,
+   "drops_logged": 9,
+   "drops_unlogged": 0,
+   "maxstartups_drops": 0
+  },
+  "oci-micro-a 2026-10-15": {
+   "arm": "baseline",
+   "sessions": 729,
+   "attempts": 611,
+   "preauth_s": 1211.0,
+   "syn": 1370,
+   "drops_logged": 0,
+   "drops_unlogged": 0,
+   "maxstartups_drops": 0
+  },
+  "oci-micro-b 2026-10-15": {
+   "arm": "penalties-default",
+   "sessions": 1135,
+   "attempts": 994,
+   "preauth_s": 1958.8,
+   "syn": 2065,
+   "drops_logged": 0,
+   "drops_unlogged": 0,
+   "maxstartups_drops": 0
+  },
+  "oci-micro-a 2026-10-16": {
+   "arm": "baseline",
+   "sessions": 1239,
+   "attempts": 1077,
+   "preauth_s": 2512.2,
+   "syn": 1990,
+   "drops_logged": 0,
+   "drops_unlogged": 0,
+   "maxstartups_drops": 0
+  },
+  "oci-micro-b 2026-10-16": {
+   "arm": "penalties-default",
+   "sessions": 1331,
+   "attempts": 1175,
+   "preauth_s": 1927.0,
+   "syn": 2151,
+   "drops_logged": 0,
+   "drops_unlogged": 0,
+   "maxstartups_drops": 0
+  },
+  "oci-micro-a 2026-10-17": {
+   "arm": "baseline",
+   "sessions": 1865,
+   "attempts": 1379,
+   "preauth_s": 11695.0,
+   "syn": 3153,
+   "drops_logged": 0,
+   "drops_unlogged": 0,
+   "maxstartups_drops": 3
+  },
+  "oci-micro-b 2026-10-17": {
+   "arm": "penalties-default",
+   "sessions": 2522,
+   "attempts": 2320,
+   "preauth_s": 9427.4,
+   "syn": 3694,
+   "drops_logged": 7,
+   "drops_unlogged": 292,
+   "maxstartups_drops": 0
+  }
+ },
+ "crossover": {
+  "sessions": {
+   "per_day_on_vs_off": {
+    "2026-10-09": -0.4672,
+    "2026-10-10": -0.2566,
+    "2026-10-11": 0.4592,
+    "2026-10-12": -0.1181,
+    "2026-10-14": -0.2602,
+    "2026-10-15": 0.5569,
+    "2026-10-16": 0.0743,
+    "2026-10-17": 0.3523
+   },
+   "summary": {
+    "median": -0.0219,
+    "min": -0.4672,
+    "max": 0.5569,
+    "n": 8
+   }
+  },
+  "attempts": {
+   "per_day_on_vs_off": {
+    "2026-10-09": -0.4921,
+    "2026-10-10": -0.3037,
+    "2026-10-11": 0.8399,
+    "2026-10-12": 0.0883,
+    "2026-10-14": -0.3065,
+    "2026-10-15": 0.6268,
+    "2026-10-16": 0.091,
+    "2026-10-17": 0.6824
+   },
+   "summary": {
+    "median": 0.0897,
+    "min": -0.4921,
+    "max": 0.8399,
+    "n": 8
+   }
+  },
+  "preauth_s": {
+   "per_day_on_vs_off": {
+    "2026-10-09": -0.4474,
+    "2026-10-10": -0.3221,
+    "2026-10-11": -0.0027,
+    "2026-10-12": -0.5278,
+    "2026-10-14": -0.3656,
+    "2026-10-15": 0.6175,
+    "2026-10-16": -0.2329,
+    "2026-10-17": -0.1939
+   },
+   "summary": {
+    "median": -0.2775,
+    "min": -0.5278,
+    "max": 0.6175,
+    "n": 8
+   }
+  },
+  "syn": {
+   "per_day_on_vs_off": {
+    "2026-10-09": -0.3098,
+    "2026-10-10": -0.1175,
+    "2026-10-11": 0.4133,
+    "2026-10-12": -0.1028,
+    "2026-10-14": 0.0081,
+    "2026-10-15": 0.5073,
+    "2026-10-16": 0.0809,
+    "2026-10-17": 0.1716
+   },
+   "summary": {
+    "median": 0.0445,
+    "min": -0.3098,
+    "max": 0.5073,
+    "n": 8
+   }
+  }
+ },
+ "l0_aa": {
+  "sessions": {
+   "same_day_b_vs_a": {
+    "median": 0.3672,
+    "min": -0.0888,
+    "max": 0.6882,
+    "n": 7
+   },
+   "max_abs": 0.6882
+  },
+  "attempts": {
+   "same_day_b_vs_a": {
+    "median": 0.4073,
+    "min": -0.0913,
+    "max": 0.7984,
+    "n": 7
+   },
+   "max_abs": 0.7984
+  },
+  "preauth_s": {
+   "same_day_b_vs_a": {
+    "median": -0.3291,
+    "min": -0.6177,
+    "max": 1.7161,
+    "n": 7
+   },
+   "max_abs": 1.7161
+  }
+ },
+ "validation": {
+  "per_attempt": {
+   "oci-micro-a 2026-10-09": {
+    "attempts": 901,
+    "refused_live": 8,
+    "refused_sim": 8,
+    "both": 8,
+    "only_live": 0,
+    "only_sim": 0,
+    "refused_live_unlogged": 0,
+    "usable": true
+   },
+   "oci-micro-a 2026-10-10": {
+    "attempts": 1008,
+    "refused_live": 0,
+    "refused_sim": 0,
+    "both": 0,
+    "only_live": 0,
+    "only_sim": 0,
+    "refused_live_unlogged": 0,
+    "usable": true
+   },
+   "oci-micro-a 2026-10-11": {
+    "attempts": 1844,
+    "refused_live": 14,
+    "refused_sim": 27,
+    "both": 6,
+    "only_live": 8,
+    "only_sim": 21,
+    "refused_live_unlogged": 138,
+    "usable": false
+   },
+   "oci-micro-a 2026-10-12": {
+    "attempts": 2106,
+    "refused_live": 0,
+    "refused_sim": 0,
+    "both": 0,
+    "only_live": 0,
+    "only_sim": 0,
+    "refused_live_unlogged": 0,
+    "usable": true
+   },
+   "oci-micro-b 2026-10-14": {
+    "attempts": 1129,
+    "refused_live": 9,
+    "refused_sim": 9,
+    "both": 9,
+    "only_live": 0,
+    "only_sim": 0,
+    "refused_live_unlogged": 0,
+    "usable": true
+   },
+   "oci-micro-b 2026-10-15": {
+    "attempts": 1135,
+    "refused_live": 0,
+    "refused_sim": 0,
+    "both": 0,
+    "only_live": 0,
+    "only_sim": 0,
+    "refused_live_unlogged": 0,
+    "usable": true
+   },
+   "oci-micro-b 2026-10-16": {
+    "attempts": 1331,
+    "refused_live": 0,
+    "refused_sim": 0,
+    "both": 0,
+    "only_live": 0,
+    "only_sim": 0,
+    "refused_live_unlogged": 0,
+    "usable": true
+   },
+   "oci-micro-b 2026-10-17": {
+    "attempts": 2529,
+    "refused_live": 7,
+    "refused_sim": 16,
+    "both": 7,
+    "only_live": 0,
+    "only_sim": 9,
+    "refused_live_unlogged": 292,
+    "usable": false
+   }
+  },
+  "per_source_journal": {
+   "oci-micro-b 2026-10-14": {
+    "sources_activated_live": 1,
+    "sources_activated_sim": 1,
+    "both": 1,
+    "activations_live": 4,
+    "activations_sim": 4,
+    "max_abs_time_difference_s": 0.731
+   },
+   "oci-micro-b 2026-10-15": {
+    "sources_activated_live": 0,
+    "sources_activated_sim": 0,
+    "both": 0,
+    "activations_live": 0,
+    "activations_sim": 0,
+    "max_abs_time_difference_s": null
+   },
+   "oci-micro-b 2026-10-16": {
+    "sources_activated_live": 0,
+    "sources_activated_sim": 0,
+    "both": 0,
+    "activations_live": 0,
+    "activations_sim": 0,
+    "max_abs_time_difference_s": null
+   },
+   "oci-micro-b 2026-10-17": {
+    "sources_activated_live": 1,
+    "sources_activated_sim": 1,
+    "both": 1,
+    "activations_live": 1,
+    "activations_sim": 1,
+    "max_abs_time_difference_s": 0.545
+   }
+  },
+  "rule": "more than 10% disagreement = R1 penalties row not publishable",
+  "note": "per-attempt comparison only on days where sshd logged every drop"
+ },
+ "simulator_on_off_arm": {
+  "oci-micro-b 2026-10-09": {
+   "sessions": 1676,
+   "sim_refused": 0,
+   "share": 0.0
+  },
+  "oci-micro-b 2026-10-10": {
+   "sessions": 1356,
+   "sim_refused": 66,
+   "share": 0.0487
+  },
+  "oci-micro-b 2026-10-11": {
+   "sessions": 1250,
+   "sim_refused": 181,
+   "share": 0.1448
+  },
+  "oci-micro-b 2026-10-12": {
+   "sessions": 2388,
+   "sim_refused": 359,
+   "share": 0.1503
+  },
+  "oci-micro-a 2026-10-14": {
+   "sessions": 1514,
+   "sim_refused": 0,
+   "share": 0.0
+  },
+  "oci-micro-a 2026-10-15": {
+   "sessions": 729,
+   "sim_refused": 0,
+   "share": 0.0
+  },
+  "oci-micro-a 2026-10-16": {
+   "sessions": 1239,
+   "sim_refused": 0,
+   "share": 0.0
+  },
+  "oci-micro-a 2026-10-17": {
+   "sessions": 1865,
+   "sim_refused": 254,
+   "share": 0.1362
+  }
+ }
+}

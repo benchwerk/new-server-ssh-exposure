@@ -1,0 +1,36 @@
+{
+ "run": "2026-10-21_oci-micro-b_ban-tools",
+ "vm": "oci-micro-b",
+ "round": "L2",
+ "experiment": "ban-tools",
+ "window_utc": [
+  "2026-10-21T19:03:07.631209+00:00",
+  "2026-10-31T19:05:26.850179+00:00"
+ ],
+ "events": 214713,
+ "stats_minutes": 14404,
+ "env_snapshots": [
+  "2026-10-21T190212Z_L2-setup_baseline.json",
+  "2026-10-21T190324Z_L2_crowdsec.json",
+  "2026-10-22T163954Z_L2_crowdsec.json",
+  "2026-10-26T164905Z_L2_crowdsec.json",
+  "2026-10-26T165026Z_L2_fail2ban.json"
+ ],
+ "recorder_versions": [
+  "0.2.7"
+ ],
+ "harness": "bench/",
+ "cut_at_utc": "2026-10-31T19:05:45+00:00",
+ "sha256": {
+  "env/2026-10-21T190212Z_L2-setup_baseline.json": "837eb905a5c5f82cd138f509a4d31fe1652662ec56ee382252bf91e3aa98667a",
+  "env/2026-10-21T190324Z_L2_crowdsec.json": "d995507758142fe248a9e8599aab23f2b26d413274014482489a0c843278db6e",
+  "env/2026-10-22T163954Z_L2_crowdsec.json": "a63ca90bef57984b3f59ae5154c7975d7abe904c5e27703c9afbddc4b84c9ec9",
+  "env/2026-10-26T164905Z_L2_crowdsec.json": "3a537c4210866e616e6218f250ca1c22d02be77c62e0a4504282785452b5a72b",
+  "env/2026-10-26T165026Z_L2_fail2ban.json": "4117557a834e3fb6bf8fb8dd6a247e5660549b6e8cffc5391ea9403ef433c8a1",
+  "events.jsonl": "83fd2e2a5397c3edb86a4a89d96bf6f6bd119e082965f1ea503a5ab374d0950f",
+  "stats.jsonl": "8be5323c346800d0b531a6dd4ec2cc929b6d22b9c97b8987f4562d31c57808dc"
+ },
+ "redacted": {
+  "events.jsonl": "3 x the VM's own public IP in scanner greetings -> <vm-ip>; sha256 is of the redacted file"
+ }
+}

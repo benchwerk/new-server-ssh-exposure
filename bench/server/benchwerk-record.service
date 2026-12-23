@@ -1,0 +1,15 @@
+[Unit]
+Description=benchwerk exposure recorder (sshd + SYN events, IPs hashed at ingest)
+After=benchwerk-fw.service ssh.service systemd-journald.service
+Wants=benchwerk-fw.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/benchwerk/exposure.py record
+# no automatic restart: a refusal (failed safety check, missing key after reboot) must stay visible
+Restart=no
+Nice=5
+MemoryMax=150M
+
+[Install]
+WantedBy=multi-user.target

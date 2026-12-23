@@ -1,0 +1,6 @@
+3373882	/var/log/audit
+total 3308
+drwxr-x---  2 root adm       4096 1797532760 .
+drwxrwxr-x 14 root syslog    4096 1797553941 ..
+-rw-r-----  1 root adm    3375018 1797569478 audit.log
+1797532760 1797569478

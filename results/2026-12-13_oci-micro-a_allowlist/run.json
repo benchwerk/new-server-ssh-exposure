@@ -1,0 +1,31 @@
+{
+ "run": "2026-12-13_oci-micro-a_allowlist",
+ "vm": "oci-micro-a",
+ "round": "L6",
+ "experiment": "allowlist",
+ "window_utc": [
+  "2026-12-13T13:26:50.568598+00:00",
+  "2026-12-17T18:31:34.647157+00:00"
+ ],
+ "events": 61876,
+ "stats_minutes": 6065,
+ "env_snapshots": [
+  "2026-12-13T131846Z_L5_port22.json",
+  "2026-12-13T132707Z_L6_allowlist.json",
+  "2026-12-13T132719Z_L6_allowlist.json",
+  "2026-12-17T183114Z_L6_allowlist.json"
+ ],
+ "recorder_versions": [
+  "0.2.11"
+ ],
+ "harness": "bench/",
+ "cut_at_utc": "2026-12-17T18:32:20+00:00",
+ "sha256": {
+  "env/2026-12-13T131846Z_L5_port22.json": "a8176745796547bd13e36a9be77343b8c6db02efd3b4e2141da569452c29f0c0",
+  "env/2026-12-13T132707Z_L6_allowlist.json": "37d76b9caf48780f5fbe6f512d453162b063708757477e8cba5c3fa5cf1fffe9",
+  "env/2026-12-13T132719Z_L6_allowlist.json": "75867aa64cab8427a1c12183d73ef51c77b8458206ed361bbb489769433b5d7e",
+  "env/2026-12-17T183114Z_L6_allowlist.json": "969aec0b84fcb90b565d382d0fbcbf21868f035479d53a7e8941259bb3491b89",
+  "events.jsonl": "51d9e7ee5c42c1e1aa025e868874b27f4aca4d24b15a3ed33455066a2e267c96",
+  "stats.jsonl": "ec7c14eb29f2f99c24bc265d373022186fd14f671cac6f374a34a6a311b499e7"
+ }
+}

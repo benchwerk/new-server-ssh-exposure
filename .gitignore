@@ -1,0 +1,24 @@
+# Allow-list: nothing is published unless it is named here. Only what proves the claims:
+# the harness, raw results (hashed), methodology, prediction, findings and the review record.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LICENSE
+!/LICENSE-DATA
+!/bench/
+!/analysis/
+!/results/
+!/methodology.md
+!/prediction.md
+!/NUANCES.md
+!/editorial_log.md
+# live pulls are staging, not results; cited runs are cut into dated folders
+/results/_live/
+/results/_superseded/
+# never, anywhere
+.env
+*.key
+*.pem
+*.tgz
+__pycache__/
